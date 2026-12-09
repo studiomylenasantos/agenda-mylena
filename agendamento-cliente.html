@@ -1,1225 +1,425 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Agendar Horário — Mylena Santos Nail Designer</title>
-  
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Phosphor Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            champagne: {
-              50: '#FFFDFB',
-              100: '#FDF9F3',
-              200: '#F3EAE0',
-              300: '#E5D5C3',
-              400: '#D1BA9F',
-            },
-            bronze: {
-              400: '#C5A059',
-              500: '#9E7B4F',
-              600: '#8C6D3F',
-              700: '#7A5C35',
-              800: '#543E20',
-            }
-          },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
-            script: ['"Cormorant Garamond"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
-          boxShadow: {
-            'soft': '0 4px 20px -2px rgba(158, 123, 79, 0.09)',
-            'gold': '0 8px 24px -4px rgba(122, 92, 53, 0.25)',
+          colors: {
+            roseGold: {
+              50: '#fdf8f7',
+              100: '#faefed',
+              200: '#f4dcd8',
+              300: '#eabfb8',
+              400: '#dd988d',
+              500: '#c9786b',
+              600: '#b35c4f',
+              700: '#96493d',
+              800: '#7c3f35',
+              900: '#67372f',
+            },
+            nude: {
+              50: '#faf8f6',
+              100: '#f3eee9',
+              200: '#e6ddd4',
+              800: '#4a413b',
+              900: '#2e2723',
+            }
           }
         }
       }
-    }
+    };
   </script>
-
   <style>
     body {
-      background-color: #FDF9F3;
-      color: #4A3728;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf8f6;
+      color: #2e2723;
       -webkit-tap-highlight-color: transparent;
     }
-
-    .gold-gradient {
-      background: linear-gradient(135deg, #9E7B4F 0%, #7A5C35 100%);
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid #f4dcd8;
     }
-    .gold-gradient:hover {
-      background: linear-gradient(135deg, #8C6D3F 0%, #543E20 100%);
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-
-    .champagne-card {
-      background-color: #FFFDFB;
-      border: 1px solid #E5D5C3;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.28s ease-out forwards;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="min-h-screen pb-14 selection:bg-bronze-500 selection:text-white">
+<body class="font-sans min-h-screen flex flex-col justify-between">
 
-  <!-- Toast / Notificação Flutuante -->
-  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
-
-  <!-- Cabeçalho Exclusivo da Cliente -->
-  <header class="relative bg-gradient-to-b from-[#F3EAE0] to-[#FDF9F3] border-b border-champagne-300 pt-6 pb-6 px-4 overflow-hidden">
-    <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full border border-bronze-400/25 pointer-events-none"></div>
-    <div class="absolute -bottom-16 -left-12 w-48 h-48 rounded-full border border-bronze-400/25 pointer-events-none"></div>
-
-    <div class="max-w-lg mx-auto relative z-10 text-center">
-      <!-- Monograma MS com Coração -->
-      <div class="flex justify-center mb-1">
-        <svg class="w-16 h-12 text-bronze-600 drop-shadow-sm" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="16" y="62" font-family="'Playfair Display', serif" font-weight="700" font-size="56" fill="url(#goldGradClient)">M</text>
-          <text x="64" y="68" font-family="'Playfair Display', serif" font-weight="700" font-size="56" fill="url(#goldGradClient)">S</text>
-          <path d="M68 56C68 53.5 65.8 52 64 53.5C62.2 52 60 53.5 60 56C60 59 64 62 64 62C64 62 68 59 68 56Z" stroke="#7A5C35" stroke-width="1.8" fill="#FFFDFB"/>
-          <defs>
-            <linearGradient id="goldGradClient" x1="15" y1="10" x2="105" y2="75" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#C5A059"/>
-              <stop offset="0.5" stop-color="#9E7B4F"/>
-              <stop offset="1" stop-color="#7A5C35"/>
-            </linearGradient>
-          </defs>
-        </svg>
+  <!-- Cabeçalho Exclusivo -->
+  <header class="bg-white border-b border-roseGold-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-roseGold-600 to-roseGold-400 text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm">
+          MS
+        </div>
+        <div>
+          <h1 class="font-serif text-2xl font-bold text-nude-900 leading-none">Mylena Santos</h1>
+          <p class="text-xs text-roseGold-600 font-medium tracking-wider uppercase mt-1">Nail Designer • Agendamento Online</p>
+        </div>
       </div>
-
-      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-bronze-700 tracking-tight leading-tight">
-        Mylena Santos
-      </h1>
-      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.28em] text-bronze-500 uppercase mt-0.5">
-        Nail Designer
-      </p>
-      <div class="flex items-center justify-center gap-2 my-1.5">
-        <span class="h-[1px] w-10 bg-bronze-400/50"></span>
-        <i class="ph-fill ph-heart text-[10px] text-bronze-600"></i>
-        <span class="h-[1px] w-10 bg-bronze-400/50"></span>
-      </div>
-      <p class="font-script italic text-lg sm:text-xl text-bronze-700 font-medium">
-        Unhas bem cuidadas, sempre!
-      </p>
-
-      <!-- Navegação Discreta: Novo Agendamento vs Meus Horários -->
-      <div class="mt-5 flex p-1 bg-champagne-200/80 rounded-2xl border border-champagne-300 max-w-sm mx-auto">
-        <button onclick="switchTab('agendar')" id="tab-btn-agendar" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-champagne-50 text-bronze-700 shadow-xs">
-          <i class="ph-fill ph-calendar-plus text-base text-bronze-600"></i>
-          Agendar Horário
-        </button>
-        <button onclick="switchTab('meus')" id="tab-btn-meus" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-bronze-600 hover:text-bronze-800">
-          <i class="ph-fill ph-sparkle text-base text-bronze-600"></i>
-          Meus Horários
-        </button>
-      </div>
+      <span id="cloudBadge" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-roseGold-50 text-roseGold-700 border border-roseGold-200">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        Agenda Online
+      </span>
     </div>
   </header>
 
   <!-- Conteúdo Principal -->
-  <main class="max-w-lg mx-auto px-4 pt-6">
+  <main class="max-w-xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
 
-    <!-- ==================== ABA 1: FLUXO DE AUTOAGENDAMENTO EM 4 ETAPAS ==================== -->
-    <div id="section-agendar" class="space-y-6 animate-fade-in">
-
-      <!-- PASSO 1: ESCOLHA DO SERVIÇO -->
-      <section class="champagne-card rounded-3xl p-5 shadow-soft">
-        <div class="flex items-center gap-2.5 mb-4">
-          <span class="w-7 h-7 rounded-full gold-gradient text-white font-serif font-bold text-base flex items-center justify-center shadow-xs">1</span>
-          <div>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-bronze-700 leading-tight">Escolha o Serviço</h2>
-            <p class="text-xs text-bronze-500">Selecione o procedimento desejado</p>
-          </div>
-        </div>
-
-        <div id="services-grid" class="space-y-2.5">
-          <!-- Renderizado via JS com os serviços atualizados da Mylena -->
-        </div>
-      </section>
-
-      <!-- PASSO 2: ESCOLHA DO DIA E HORÁRIO -->
-      <section class="champagne-card rounded-3xl p-5 shadow-soft">
-        <div class="flex items-center gap-2.5 mb-4">
-          <span class="w-7 h-7 rounded-full gold-gradient text-white font-serif font-bold text-base flex items-center justify-center shadow-xs">2</span>
-          <div>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-bronze-700 leading-tight">Data e Horário</h2>
-            <p class="text-xs text-bronze-500">Confira a disponibilidade em tempo real</p>
-          </div>
-        </div>
-
-        <!-- Seletor de Data -->
-        <div class="mb-4">
-          <label for="booking-date" class="block text-xs font-bold text-bronze-700 uppercase tracking-wider mb-1.5">
-            Selecione a Data
-          </label>
-          <div class="relative">
-            <input type="date" id="booking-date" onchange="handleDateChange()"
-              class="w-full px-4 py-3 rounded-2xl bg-champagne-100 border border-champagne-300 text-sm sm:text-base font-semibold text-bronze-800 focus:outline-none focus:border-bronze-500 focus:ring-2 focus:ring-bronze-500/15">
-          </div>
-          <p id="selected-date-label" class="text-xs text-bronze-600 font-medium mt-1.5 flex items-center gap-1.5">
-            <i class="ph-fill ph-calendar-blank text-bronze-500"></i>
-            <span></span>
+    <!-- Boas-vindas -->
+    <section class="glass-card rounded-2xl p-5 shadow-sm">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-nude-900">Reserve seu momento de cuidado ✨</h2>
+          <p class="text-sm text-nude-800/80 mt-1 leading-relaxed">
+            Escolha o procedimento desejado, selecione o melhor dia e horário disponível e confirme seu agendamento em segundos.
           </p>
         </div>
+      </div>
+    </section>
 
-        <!-- Grade de Horários -->
-        <div>
-          <div id="slots-header" class="flex items-center justify-between mb-2">
-            <label class="block text-xs font-bold text-bronze-700 uppercase tracking-wider">
-              Horários Disponíveis
-            </label>
-            <div class="flex items-center gap-3 text-[11px] text-bronze-500">
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-champagne-50 border border-bronze-500"></span> Livre</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-champagne-300"></span> Ocupado</span>
-            </div>
-          </div>
+    <!-- Galeria de Inspirações / Portfólio -->
+    <section id="portfolioSection" class="space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-roseGold-700 flex items-center gap-1.5">
+          <i class="ph-fill ph-sparkle text-roseGold-500"></i>
+          Inspirações & Trabalhos Recentes
+        </h3>
+        <span class="text-[11px] text-nude-800/60">Toque para selecionar referência</span>
+      </div>
+      <div id="portfolioGrid" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
 
-          <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
-            <!-- Horários ou avisos de bloqueio gerados dinamicamente -->
-          </div>
-          <div id="schedule-rule-notice" class="mt-3"></div>
+    <!-- Formulário de Agendamento -->
+    <form id="bookingForm" class="space-y-6">
+
+      <!-- Passo 1: Serviço -->
+      <section class="glass-card rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-roseGold-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+          <h3 class="font-semibold text-nude-900">Escolha o procedimento</h3>
         </div>
+        <div id="servicesList" class="grid grid-cols-1 gap-2.5"></div>
       </section>
 
-      <!-- PASSO 3: SEUS DADOS E ESTILO -->
-      <section class="champagne-card rounded-3xl p-5 shadow-soft">
-        <div class="flex items-center gap-2.5 mb-4">
-          <span class="w-7 h-7 rounded-full gold-gradient text-white font-serif font-bold text-base flex items-center justify-center shadow-xs">3</span>
-          <div>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-bronze-700 leading-tight">Seus Dados e Estilo</h2>
-            <p class="text-xs text-bronze-500">Para confirmarmos o seu atendimento</p>
+      <!-- Passo 2: Data -->
+      <section class="glass-card rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-roseGold-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+            <h3 class="font-semibold text-nude-900">Selecione a data</h3>
           </div>
+          <span id="selectedDateLabel" class="text-xs font-semibold text-roseGold-700"></span>
         </div>
-
-        <div class="space-y-4">
-          <!-- Nome Completo -->
-          <div>
-            <label for="client-name" class="block text-xs font-bold text-bronze-700 uppercase tracking-wider mb-1.5">
-              Seu Nome Completo <span class="text-rose-500">*</span>
-            </label>
-            <div class="relative">
-              <i class="ph ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-bronze-500 text-lg"></i>
-              <input type="text" id="client-name" oninput="updateSummaryCard()" placeholder="Digite seu nome completo"
-                class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-champagne-300 text-sm text-bronze-800 placeholder-bronze-400 focus:outline-none focus:border-bronze-500 focus:ring-2 focus:ring-bronze-500/15">
-            </div>
-          </div>
-
-          <!-- WhatsApp -->
-          <div>
-            <label for="client-phone" class="block text-xs font-bold text-bronze-700 uppercase tracking-wider mb-1.5">
-              Seu WhatsApp <span class="text-rose-500">*</span>
-            </label>
-            <div class="relative">
-              <i class="ph ph-whatsapp-logo absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-lg"></i>
-              <input type="tel" id="client-phone" oninput="maskPhone(this)" maxlength="15" placeholder="(21) 99999-9999"
-                class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-champagne-300 text-sm text-bronze-800 placeholder-bronze-400 focus:outline-none focus:border-bronze-500 focus:ring-2 focus:ring-bronze-500/15">
-            </div>
-          </div>
-
-          <!-- Cor / Estilo / Decoração -->
-          <div>
-            <label for="client-color" class="block text-xs font-bold text-bronze-700 uppercase tracking-wider mb-1.5">
-              Cor ou Estilo Desejado
-            </label>
-            <input type="text" id="client-color" oninput="updateSummaryCard()" placeholder="Ex: Francesinha, Nude Clássico, Baby Boomer..."
-              class="w-full px-4 py-3 rounded-2xl bg-white border border-champagne-300 text-sm text-bronze-800 placeholder-bronze-400 focus:outline-none focus:border-bronze-500 mb-2">
-            
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="selectColorSuggestion('Francesinha')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-champagne-100 text-bronze-700 border border-champagne-300 hover:bg-champagne-200 active:scale-95 transition-all">+ Francesinha</button>
-              <button type="button" onclick="selectColorSuggestion('Nude Clássico')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-champagne-100 text-bronze-700 border border-champagne-300 hover:bg-champagne-200 active:scale-95 transition-all">+ Nude Clássico</button>
-              <button type="button" onclick="selectColorSuggestion('Baby Boomer')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-champagne-100 text-bronze-700 border border-champagne-300 hover:bg-champagne-200 active:scale-95 transition-all">+ Baby Boomer</button>
-              <button type="button" onclick="selectColorSuggestion('Vermelho')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-champagne-100 text-bronze-700 border border-champagne-300 hover:bg-champagne-200 active:scale-95 transition-all">+ Vermelho</button>
-              <button type="button" onclick="selectColorSuggestion('Natural / Brilho')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-champagne-100 text-bronze-700 border border-champagne-300 hover:bg-champagne-200 active:scale-95 transition-all">+ Natural / Brilho</button>
-              <button type="button" onclick="focusCustomColor()" class="px-3 py-1.5 rounded-full text-xs font-medium bg-champagne-100 text-bronze-700 border border-champagne-300 hover:bg-champagne-200 active:scale-95 transition-all">+ Outro</button>
-            </div>
-          </div>
-
-          <!-- Observações -->
-          <div>
-            <label for="client-notes" class="block text-xs font-bold text-bronze-700 uppercase tracking-wider mb-1.5">
-              Observações (Opcional)
-            </label>
-            <textarea id="client-notes" rows="2" placeholder="Algum detalhe sobre o formato da unha ou preferência?"
-              class="w-full px-4 py-2.5 rounded-2xl bg-white border border-champagne-300 text-sm text-bronze-800 placeholder-bronze-400 focus:outline-none focus:border-bronze-500"></textarea>
-          </div>
-        </div>
+        <div id="datesScroll" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
       </section>
 
-      <!-- PASSO 4: CONFIRMAÇÃO E RESUMO -->
-      <section class="champagne-card rounded-3xl p-5 shadow-soft bg-gradient-to-b from-[#FFFDFB] to-[#FDF9F3]">
-        <div class="flex items-center gap-2.5 mb-4">
-          <span class="w-7 h-7 rounded-full gold-gradient text-white font-serif font-bold text-base flex items-center justify-center shadow-xs">4</span>
+      <!-- Passo 3: Horário -->
+      <section class="glass-card rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-roseGold-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+            <h3 class="font-semibold text-nude-900">Horários disponíveis</h3>
+          </div>
+          <span class="text-[11px] text-nude-800/60">Horário de Brasília</span>
+        </div>
+        <div id="slotsContainer" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+      </section>
+
+      <!-- Passo 4: Seus Dados -->
+      <section class="glass-card rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-roseGold-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+          <h3 class="font-semibold text-nude-900">Seus dados para confirmação</h3>
+        </div>
+
+        <div class="space-y-3">
           <div>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-bronze-700 leading-tight">Confirmação</h2>
-            <p class="text-xs text-bronze-500">Confira os detalhes antes de finalizar</p>
+            <label for="clientName" class="block text-xs font-semibold text-nude-800 mb-1">Seu nome completo *</label>
+            <input type="text" id="clientName" required placeholder="Ex: Ana Paula Silva"
+              class="w-full rounded-xl border border-roseGold-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold-400" />
+          </div>
+
+          <div>
+            <label for="clientPhone" class="block text-xs font-semibold text-nude-800 mb-1">Seu WhatsApp *</label>
+            <input type="tel" id="clientPhone" required placeholder="(21) 99999-9999"
+              class="w-full rounded-xl border border-roseGold-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold-400" />
+          </div>
+
+          <div>
+            <label for="clientNotes" class="block text-xs font-semibold text-nude-800 mb-1">Observação ou inspiração (opcional)</label>
+            <textarea id="clientNotes" rows="2" placeholder="Ex: Formato amendoado, francesinha, manutenção..."
+              class="w-full rounded-xl border border-roseGold-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold-400"></textarea>
           </div>
         </div>
 
-        <div class="rounded-2xl bg-champagne-100 border border-champagne-300 p-4 space-y-2.5 text-sm">
-          <div class="flex justify-between items-center pb-2 border-b border-champagne-200">
-            <span class="text-bronze-500">Serviço:</span>
-            <span id="summary-service" class="font-bold text-bronze-800 text-right">Selecione um serviço</span>
-          </div>
-          <div class="flex justify-between items-center pb-2 border-b border-champagne-200">
-            <span class="text-bronze-500">Data e Hora:</span>
-            <span id="summary-datetime" class="font-bold text-bronze-800 text-right">Escolha dia e horário</span>
-          </div>
-          <div id="summary-color-row" class="hidden justify-between items-center pb-2 border-b border-champagne-200">
-            <span class="text-bronze-500">Cor / Estilo:</span>
-            <span id="summary-color" class="font-medium text-bronze-700 text-right"></span>
-          </div>
-          <div class="flex justify-between items-center pt-0.5">
-            <span class="font-semibold text-bronze-700">Valor do Atendimento:</span>
-            <span id="summary-price" class="font-serif text-xl font-bold text-bronze-700">R$ 0,00</span>
-          </div>
+        <!-- Aviso de Sinal (se configurado pela Mylena) -->
+        <div id="preDepositNotice" class="hidden rounded-xl bg-roseGold-50 border border-roseGold-200 p-3 text-xs text-roseGold-900 flex items-start gap-2.5">
+          <i class="ph-fill ph-info text-roseGold-600 text-base mt-0.5 shrink-0"></i>
+          <p id="preDepositText"></p>
         </div>
 
-        <button id="confirm-booking-btn" onclick="submitBooking()"
-          class="mt-5 w-full py-4 px-5 rounded-2xl gold-gradient text-white font-semibold text-base shadow-gold flex items-center justify-center gap-2 active:scale-[0.99] transition-all">
-          <i class="ph-bold ph-check-circle text-xl"></i>
-          <span>Confirmar Agendamento</span>
+        <button type="submit"
+          class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-roseGold-600 to-roseGold-500 hover:from-roseGold-700 hover:to-roseGold-600 text-white font-semibold text-sm shadow-md shadow-roseGold-500/20 transition flex items-center justify-center gap-2">
+          <i class="ph-bold ph-check-circle text-lg"></i>
+          Confirmar Agendamento
         </button>
       </section>
+    </form>
 
-    </div>
-
-    <!-- ==================== TELA DE COMPROVANTE PÓS-AGENDAMENTO ==================== -->
-    <div id="section-receipt" class="hidden animate-fade-in">
-      <div class="champagne-card rounded-3xl p-6 shadow-gold text-center relative overflow-hidden">
-        <!-- Ícone de Sucesso -->
-        <div class="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700 flex items-center justify-center mx-auto mb-3 shadow-xs">
-          <i class="ph-fill ph-check-circle text-4xl"></i>
+    <!-- Tela de Sucesso + Cartão de Sinal / Chave Pix -->
+    <section id="confirmationCard" class="hidden glass-card rounded-2xl p-6 shadow-md border-2 border-roseGold-300 space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl">
+          <i class="ph-fill ph-check-circle"></i>
         </div>
+        <h2 class="font-serif text-3xl font-bold text-nude-900">Horário Pré-Reservado!</h2>
+        <p class="text-sm text-nude-800/80">Confira os detalhes do seu atendimento abaixo:</p>
+      </div>
 
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-bronze-700">Horário Confirmado!</h2>
-        <p class="text-xs sm:text-sm text-bronze-500 mt-1">
-          Seu atendimento com <strong>Mylena Santos</strong> já está reservado na agenda.
-        </p>
+      <div id="summaryDetails" class="rounded-xl bg-nude-50 border border-nude-200 p-4 space-y-2 text-sm"></div>
 
-        <!-- Cartão Comprovante -->
-        <div class="mt-5 rounded-2xl bg-champagne-100 border border-champagne-300 p-4 text-left space-y-2.5 text-sm">
-          <div class="flex justify-between border-b border-champagne-200 pb-2">
-            <span class="text-bronze-500">Cliente:</span>
-            <span id="receipt-name" class="font-bold text-bronze-800"></span>
-          </div>
-          <div class="flex justify-between border-b border-champagne-200 pb-2">
-            <span class="text-bronze-500">Serviço:</span>
-            <span id="receipt-service" class="font-bold text-bronze-800"></span>
-          </div>
-          <div class="flex justify-between border-b border-champagne-200 pb-2">
-            <span class="text-bronze-500">Data e Horário:</span>
-            <span id="receipt-datetime" class="font-bold text-bronze-800"></span>
-          </div>
-          <div id="receipt-color-box" class="flex justify-between border-b border-champagne-200 pb-2">
-            <span class="text-bronze-500">Cor / Estilo:</span>
-            <span id="receipt-color" class="font-medium text-bronze-700"></span>
-          </div>
-          <div class="flex justify-between pt-0.5">
-            <span class="text-bronze-600 font-semibold">Valor:</span>
-            <span id="receipt-price" class="font-serif text-lg font-bold text-bronze-700"></span>
-          </div>
+      <!-- Bloco de Sinal / Pix -->
+      <div id="pixCard" class="rounded-xl bg-roseGold-50 border border-roseGold-200 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-roseGold-800 flex items-center gap-1.5">
+            <i class="ph-fill ph-pix-logo text-roseGold-600 text-base"></i>
+            Pagamento de Sinal (Pix)
+          </span>
+          <span id="pixAmountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-roseGold-600 text-white"></span>
         </div>
-
-        <!-- Ações do Comprovante -->
-        <div class="mt-6 space-y-3">
-          <a id="whatsapp-receipt-link" href="#" target="_blank" rel="noopener noreferrer"
-            class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2 transition-colors">
-            <i class="ph-fill ph-whatsapp-logo text-xl"></i>
-            <span>Enviar comprovante no WhatsApp da Mylena</span>
-          </a>
-
-          <button onclick="resetForNewBooking()"
-            class="w-full py-3 px-4 rounded-2xl bg-champagne-100 hover:bg-champagne-200 text-bronze-700 border border-champagne-300 font-semibold text-sm transition-colors">
-            Fazer Outro Agendamento
+        <p id="pixPolicyDescription" class="text-xs text-nude-800 leading-relaxed"></p>
+        <div class="flex items-center gap-2 bg-white border border-roseGold-200 rounded-xl p-2.5">
+          <code id="pixKeyDisplay" class="text-xs font-mono text-nude-900 flex-1 truncate select-all"></code>
+          <button type="button" id="copyPixBtn"
+            class="shrink-0 px-3 py-1.5 rounded-lg bg-roseGold-600 hover:bg-roseGold-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="ph-bold ph-copy"></i>
+            <span id="copyPixLabel">Copiar chave Pix</span>
           </button>
         </div>
       </div>
-    </div>
 
-    <!-- ==================== ABA 2: MEUS HORÁRIOS (PRIVACIDADE TOTAL + SEM CANCELAMENTO DIRETO) ==================== -->
-    <div id="section-meus" class="hidden animate-fade-in space-y-5">
-      <section class="champagne-card rounded-3xl p-5 shadow-soft">
-        <div class="text-center mb-4">
-          <div class="w-12 h-12 rounded-full bg-champagne-100 border border-champagne-300 text-bronze-600 flex items-center justify-center mx-auto mb-2">
-            <i class="ph-fill ph-calendar-heart text-2xl"></i>
-          </div>
-          <h2 class="font-serif text-2xl font-bold text-bronze-700">Consultar Meus Horários</h2>
-          <p class="text-xs text-bronze-500 mt-1">
-            Digite o número de WhatsApp usado no agendamento para visualizar apenas os seus horários marcados.
-          </p>
-        </div>
-
-        <div class="flex gap-2">
-          <div class="relative flex-1">
-            <i class="ph ph-whatsapp-logo absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-lg"></i>
-            <input type="tel" id="lookup-phone" oninput="maskPhone(this)" maxlength="15" placeholder="(21) 99999-9999"
-              class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-champagne-300 text-sm text-bronze-800 focus:outline-none focus:border-bronze-500">
-          </div>
-          <button onclick="searchMyAppointments()" class="px-5 py-3 rounded-2xl gold-gradient text-white font-semibold text-sm shadow-gold shrink-0">
-            Buscar
-          </button>
-        </div>
-      </section>
-
-      <!-- Lista de Resultados da Própria Cliente (sem botão de cancelamento direto) -->
-      <div id="my-appointments-list" class="space-y-3"></div>
-    </div>
-
-    <!-- Rodapé Oficial -->
-    <footer class="mt-10 text-center">
-      <div class="flex items-center justify-center gap-2 mb-1.5">
-        <span class="h-[1px] w-12 bg-bronze-400/40"></span>
-        <i class="ph-fill ph-heart text-xs text-bronze-500"></i>
-        <span class="h-[1px] w-12 bg-bronze-400/40"></span>
+      <div class="space-y-2.5 pt-1">
+        <a id="whatsappConfirmBtn" href="#" target="_blank" rel="noopener noreferrer"
+          class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+          Enviar Comprovante no WhatsApp
+        </a>
+        <button type="button" id="newBookingBtn"
+          class="w-full py-2.5 px-4 rounded-xl border border-roseGold-200 text-roseGold-700 hover:bg-roseGold-50 font-medium text-xs transition">
+          Fazer outro agendamento
+        </button>
       </div>
-      <p class="font-script italic text-lg text-bronze-600">
-        Sua unha, do seu jeito ♡
-      </p>
-    </footer>
+    </section>
 
   </main>
 
+  <footer class="text-center py-6 px-4 text-xs text-nude-800/60 border-t border-roseGold-100 bg-white/60">
+    <p class="font-serif text-sm font-semibold text-nude-900">Mylena Santos — Nail Designer</p>
+    <p class="mt-0.5">Atendimento com hora marcada • Cuidado em cada detalhe</p>
+  </footer>
+
+  <!-- Firebase SDK (compatível com a configuração do painel administrativo) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
   <script>
-    // ==================== CONFIGURAÇÃO OFICIAL DA PROFISSIONAL ====================
-    // Substitua pelo DDD + número oficial de WhatsApp da Mylena Santos (ex: 5521999999999)
-    const MYLENA_WHATSAPP = '5521999999999';
+    // =========================================================================
+    // CONFIGURAÇÃO DO FIREBASE (Cole aqui o mesmo firebaseConfig do index.html)
+    // =========================================================================
+    const firebaseConfig = {
+      // apiKey: "SUA_API_KEY",
+      // authDomain: "SEU_PROJETO.firebaseapp.com",
+      // projectId: "SEU_PROJETO",
+      // storageBucket: "SEU_PROJETO.appspot.com",
+      // messagingSenderId: "000000000000",
+      // appId: "1:000000000000:web:000000000000"
+    };
 
-    // ==================== CHAVES DE ARMAZENAMENTO COMPARTILHADAS COM O PAINEL DA MYLENA ====================
+    let db = null;
+    const isFirebaseConfigured = Boolean(firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId);
+    if (isFirebaseConfigured) {
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        document.getElementById('cloudBadge').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Sincronizado em Tempo Real';
+      } catch (e) {
+        console.warn('Firebase não inicializado, usando armazenamento local:', e);
+      }
+    }
+
+    // =========================================================================
+    // CHAVES DE SINCRONIZAÇÃO COM O PAINEL DA MYLENA (index.html)
+    // =========================================================================
     const STORAGE_KEYS = {
-      APPOINTMENTS: ['mylena_nails_agendamentos_v1', 'mylena_appointments'],
-      SERVICES: ['mylena_nails_servicos_v1', 'mylena_services'],
-      BLOCKED_DATES: ['mylena_nails_datas_bloqueadas_v1', 'mylena_blocked_dates']
+      APPOINTMENTS: 'mylena_appointments_v2',
+      BLOCKED_DAYS: 'mylena_blocked_days_v2',
+      BLOCKED_SLOTS: 'mylena_blocked_slots_v2',
+      SCHEDULE_CONFIG: 'mylena_schedule_config_v2',
+      SERVICES: 'mylena_services_v2',
+      PORTFOLIO: 'mylena_portfolio_v2',
+      PIX_CONFIG: 'mylena_pix_config_v2',
+      STUDIO_WHATSAPP: 'mylena_whatsapp_v2'
     };
 
-    // Configuração opcional para Firebase Realtime Database / REST (deixe vazio para usar armazenamento compartilhado local)
-    const FIREBASE_CONFIG = {
-      databaseURL: '' // Ex: 'https://seu-projeto-default-rtdb.firebaseio.com'
-    };
-
-    // Tabela Oficial de Serviços da Mylena Santos (fallback caso ainda não tenha sido editada no painel)
-    const OFFICIAL_SERVICES = [
-      { id: 'srv_1', name: 'Gel na Tips', subtitle: '', price: 110.00, icon: 'sparkle' },
-      { id: 'srv_2', name: 'Manutenção', subtitle: '', price: 90.00, icon: 'brush' },
-      { id: 'srv_3', name: 'Banho de Gel', subtitle: '', price: 80.00, icon: 'sparkle' },
-      { id: 'srv_4', name: 'Banho de Gel', subtitle: 'Manutenção', price: 70.00, icon: 'nail' },
-      { id: 'srv_5', name: 'Postiça Realista', subtitle: '', price: 50.00, icon: 'nail' },
-      { id: 'srv_6', name: 'Blindagem', subtitle: '', price: 35.00, icon: 'shield' }
+    const DEFAULT_SERVICES = [
+      { id: 'srv-1', name: 'Aplicação de Fibra de Vidro', price: 150, durationMinutes: 120, desc: 'Alongamento natural, resistente e com acabamento fino.' },
+      { id: 'srv-2', name: 'Manutenção Fibra de Vidro', price: 100, durationMinutes: 90, desc: 'Recomendada a cada 15 a 20 dias para manter a estrutura.' },
+      { id: 'srv-3', name: 'Banho de Gel', price: 95, durationMinutes: 90, desc: 'Blindagem e resistência sobre o comprimento natural.' },
+      { id: 'srv-4', name: 'Esmaltação em Gel', price: 65, durationMinutes: 60, desc: 'Brilho intenso e durabilidade de até 21 dias sem descascar.' },
+      { id: 'srv-5', name: 'Remoção Segura + Hidratação', price: 45, durationMinutes: 60, desc: 'Remoção sem danificar a lâmina natural com tratamento.' }
     ];
 
-    // Grade padrão de horários (09:00 às 19:00)
-    const TIME_SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
+    // Grade padrão por dia da semana (0=Dom ... 6=Sáb) — editável apenas no painel da Mylena
+    const DEFAULT_SCHEDULE = {
+      0: [], // Domingo fechado
+      1: ['09:00', '11:00', '14:00', '16:00', '18:00'],
+      2: ['09:00', '11:00', '14:00', '16:00', '18:00'],
+      3: ['09:00', '11:00', '14:00', '16:00', '18:00'],
+      4: ['09:00', '11:00', '14:00', '16:00', '18:00'],
+      5: ['09:00', '11:00', '14:00', '16:00', '18:00'],
+      6: ['09:00', '11:00', '13:30', '15:30']
+    };
 
-    // Estado da Aplicação
-    let allAppointments = [];
-    let servicesCatalog = [...OFFICIAL_SERVICES];
-    let blockedDates = []; // Suporta objetos { date: 'YYYY-MM-DD', reason: '...' } ou strings 'YYYY-MM-DD'
-    let selectedService = null;
-    let selectedDate = '';
-    let selectedTime = '';
-
-    // ==================== UTILITÁRIOS DE DATA E FORMATAÇÃO ====================
-    function getTodayISO() {
-      const now = new Date();
-      const offset = now.getTimezoneOffset() * 60000;
-      return new Date(now.getTime() - offset).toISOString().split('T')[0];
-    }
-
-    function isDateUnavailable(isoDate) {
-      if (!isoDate) return true;
-      const [y, m, d] = isoDate.split('-').map(Number);
-      const dayOfWeek = new Date(y, m - 1, d).getDay();
-      if (dayOfWeek === 0) return true; // Domingo fechado
-      return Boolean(getBlockedDateInfo(isoDate));
-    }
-
-    function getNextValidDateISO() {
-      const cursor = new Date();
-      for (let i = 0; i < 60; i++) {
-        const offset = cursor.getTimezoneOffset() * 60000;
-        const iso = new Date(cursor.getTime() - offset).toISOString().split('T')[0];
-        if (!isDateUnavailable(iso)) {
-          return iso;
-        }
-        cursor.setDate(cursor.getDate() + 1);
+    const DEFAULT_PORTFOLIO = [
+      {
+        id: 'pt-1',
+        title: 'Francesinha Reversa Delicada',
+        tag: 'Fibra de Vidro',
+        imageUrl: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'pt-2',
+        title: 'Nude Clássico & Brilho Gel',
+        tag: 'Banho de Gel',
+        imageUrl: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'pt-3',
+        title: 'Amendoada Rose Gold',
+        tag: 'Alongamento',
+        imageUrl: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=600&q=80'
       }
-      return getTodayISO();
+    ];
+
+    const DEFAULT_PIX_CONFIG = {
+      enabled: true,
+      pixKey: 'studiomylenasantos@gmail.com',
+      depositValue: 'R$ 30,00',
+      policyText: 'Para confirmar sua reserva na agenda, realize o sinal via Pix e envie o comprovante no WhatsApp.'
+    };
+
+    // Estado reativo da aplicação
+    let state = {
+      services: JSON.parse(localStorage.getItem(STORAGE_KEYS.SERVICES)) || DEFAULT_SERVICES,
+      scheduleConfig: JSON.parse(localStorage.getItem(STORAGE_KEYS.SCHEDULE_CONFIG)) || DEFAULT_SCHEDULE,
+      blockedDays: JSON.parse(localStorage.getItem(STORAGE_KEYS.BLOCKED_DAYS)) || [],
+      blockedSlots: JSON.parse(localStorage.getItem(STORAGE_KEYS.BLOCKED_SLOTS)) || [],
+      appointments: JSON.parse(localStorage.getItem(STORAGE_KEYS.APPOINTMENTS)) || [],
+      portfolio: JSON.parse(localStorage.getItem(STORAGE_KEYS.PORTFOLIO)) || DEFAULT_PORTFOLIO,
+      pixConfig: JSON.parse(localStorage.getItem(STORAGE_KEYS.PIX_CONFIG)) || DEFAULT_PIX_CONFIG,
+      studioWhatsapp: localStorage.getItem(STORAGE_KEYS.STUDIO_WHATSAPP) || '5521999999999',
+      selectedServiceId: null,
+      selectedDate: null,
+      selectedTime: null
+    };
+
+    // Utilitários de hora e data
+    function timeToMinutes(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
     }
 
-    function formatDateFull(isoDate) {
-      if (!isoDate) return '';
-      const [y, m, d] = isoDate.split('-').map(Number);
-      const dateObj = new Date(y, m - 1, d);
-      const weekdays = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
-      return `${weekdays[dateObj.getDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+    function formatDateISO(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
-    function formatDateShort(isoDate) {
-      if (!isoDate) return '';
-      const [y, m, d] = isoDate.split('-');
+    function formatDateBR(isoStr) {
+      const [y, m, d] = isoStr.split('-');
       return `${d}/${m}/${y}`;
     }
 
-    function formatCurrency(val) {
-      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
+    const WEEKDAYS_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    const MONTHS_SHORT = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
+    // =========================================================================
+    // VERIFICAÇÃO DE DISPONIBILIDADE (Considera dia fechado, bloqueios avulsos
+    // e agendamentos prolongados pela Mylena no painel administrativo)
+    // =========================================================================
+    function isSlotUnavailable(dateISO, slotTime) {
+      const slotStart = timeToMinutes(slotTime);
+      const selectedService = state.services.find(s => s.id === state.selectedServiceId);
+      const newDuration = selectedService ? (Number(selectedService.durationMinutes) || 90) : 90;
+      const slotEnd = slotStart + newDuration;
 
-    // ==================== SINCRONIZAÇÃO COM PAINEL DA MYLENA (LOCAL + FIREBASE OPCIONAL) ====================
-    function readFirstAvailableStorage(keys) {
-      for (const key of keys) {
-        const raw = localStorage.getItem(key);
-        if (raw) {
-          try {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) return parsed;
-          } catch (err) {
-            console.warn(`Erro ao ler chave ${key}:`, err);
-          }
+      // 1. Verifica bloqueios de faixa horária avulsa criados pela Mylena
+      const dayBlockedSlots = state.blockedSlots.filter(b => b.date === dateISO);
+      for (const blk of dayBlockedSlots) {
+        if (blk.time && blk.time === slotTime && !blk.startTime) return true;
+        if (blk.startTime && blk.endTime) {
+          const bStart = timeToMinutes(blk.startTime);
+          const bEnd = timeToMinutes(blk.endTime);
+          if (slotStart < bEnd && slotEnd > bStart) return true;
         }
       }
-      return null;
-    }
 
-    function loadSharedData() {
-      try {
-        const storedServices = readFirstAvailableStorage(STORAGE_KEYS.SERVICES);
-        if (storedServices && storedServices.length > 0) {
-          servicesCatalog = storedServices;
-          // Atualiza referência do serviço selecionado caso o preço tenha mudado no painel da Mylena
-          if (selectedService) {
-            const refreshed = servicesCatalog.find(s => s.id === selectedService.id);
-            if (refreshed) selectedService = refreshed;
-          }
-        } else {
-          servicesCatalog = [...OFFICIAL_SERVICES];
-        }
+      // 2. Verifica agendamentos existentes (incluindo extensão de tempo feita pela Mylena)
+      const dayAppointments = state.appointments.filter(a => a.date === dateISO && a.status !== 'cancelado');
+      for (const apt of dayAppointments) {
+        const aptStart = timeToMinutes(apt.time);
+        const baseDur = Number(apt.durationMinutes) || 90;
+        const extraDur = Number(apt.extraMinutes) || 0;
+        const aptEnd = aptStart + baseDur + extraDur;
 
-        const storedApts = readFirstAvailableStorage(STORAGE_KEYS.APPOINTMENTS);
-        allAppointments = storedApts || [];
-
-        const storedBlocked = readFirstAvailableStorage(STORAGE_KEYS.BLOCKED_DATES);
-        blockedDates = storedBlocked || [];
-      } catch (e) {
-        console.error('Erro ao carregar agenda compartilhada:', e);
-        allAppointments = [];
-        blockedDates = [];
-      }
-    }
-
-    async function syncFromFirebaseIfConfigured() {
-      if (!FIREBASE_CONFIG.databaseURL) return;
-      try {
-        const baseUrl = FIREBASE_CONFIG.databaseURL.replace(/\/$/, '');
-        const res = await fetch(`${baseUrl}/mylena_studio.json`);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data) return;
-
-        if (Array.isArray(data.services) && data.services.length > 0) {
-          servicesCatalog = data.services;
-          STORAGE_KEYS.SERVICES.forEach(k => localStorage.setItem(k, JSON.stringify(servicesCatalog)));
-        }
-        if (data.appointments) {
-          allAppointments = Array.isArray(data.appointments)
-            ? data.appointments.filter(Boolean)
-            : Object.values(data.appointments);
-          STORAGE_KEYS.APPOINTMENTS.forEach(k => localStorage.setItem(k, JSON.stringify(allAppointments)));
-        }
-        if (Array.isArray(data.blockedDates)) {
-          blockedDates = data.blockedDates;
-          STORAGE_KEYS.BLOCKED_DATES.forEach(k => localStorage.setItem(k, JSON.stringify(blockedDates)));
-        }
-        renderServicesGrid();
-        renderTimeSlots();
-        updateSummaryCard();
-      } catch (err) {
-        console.warn('Sincronização Firebase opcional indisponível, usando cache local:', err);
-      }
-    }
-
-    async function saveAppointmentToSharedStorage(newApt) {
-      loadSharedData();
-      allAppointments.push(newApt);
-      // Grava nas duas chaves para garantir compatibilidade total com o painel administrativo
-      STORAGE_KEYS.APPOINTMENTS.forEach(key => {
-        localStorage.setItem(key, JSON.stringify(allAppointments));
-      });
-
-      if (FIREBASE_CONFIG.databaseURL) {
-        try {
-          const baseUrl = FIREBASE_CONFIG.databaseURL.replace(/\/$/, '');
-          await fetch(`${baseUrl}/mylena_studio/appointments/${newApt.id}.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(newApt)
-          });
-        } catch (err) {
-          console.warn('Erro ao enviar agendamento para Firebase:', err);
+        // Sobreposição de intervalos
+        if (slotStart < aptEnd && slotEnd > aptStart) {
+          return true;
         }
       }
-    }
 
-    function getBlockedDateInfo(isoDate) {
-      if (!isoDate || !Array.isArray(blockedDates)) return null;
-      for (const item of blockedDates) {
-        if (typeof item === 'string' && item === isoDate) {
-          return { date: isoDate, reason: 'Agenda fechada nesta data pela profissional.' };
-        }
-        if (item && typeof item === 'object' && item.date === isoDate) {
-          return {
-            date: item.date,
-            reason: item.reason || 'Agenda fechada nesta data pela profissional.'
-          };
-        }
-      }
-      return null;
-    }
-
-    // Atualiza horários disponíveis, valores e bloqueios em tempo real se a Mylena alterar algo no painel dela
-    window.addEventListener('storage', (event) => {
-      const allWatchedKeys = [
-        ...STORAGE_KEYS.APPOINTMENTS,
-        ...STORAGE_KEYS.SERVICES,
-        ...STORAGE_KEYS.BLOCKED_DATES
-      ];
-      if (allWatchedKeys.includes(event.key)) {
-        loadSharedData();
-        renderServicesGrid();
-        renderTimeSlots();
-        updateSummaryCard();
-        if (!document.getElementById('section-meus').classList.contains('hidden')) {
-          const phoneVal = document.getElementById('lookup-phone').value;
-          if (phoneVal.replace(/\D/g, '').length >= 8) {
-            searchMyAppointments(true);
-          }
-        }
-      }
-    });
-
-    // ==================== PASSO 1: RENDERIZAÇÃO DOS SERVIÇOS ====================
-    function getNailIconSvg(type) {
-      if (type === 'shield') {
-        return `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 14.5s-3-1.8-3-3.8a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2-3 3.8-3 3.8z"/></svg>`;
-      }
-      if (type === 'brush') {
-        return `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 21v-8a5 5 0 0 1 10 0v8"/><path d="M7 14c3 1.5 7 1.5 10 0"/><path d="M19 4l-4 6"/></svg>`;
-      }
-      return `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 21v-8a5 5 0 0 1 10 0v8"/><path d="M7 14c3 1.5 7 1.5 10 0"/><path d="M19 5v3M17.5 6.5h3"/></svg>`;
-    }
-
-    function renderServicesGrid() {
-      const container = document.getElementById('services-grid');
-      if (!container) return;
-
-      const sorted = [...servicesCatalog].sort((a, b) => Number(b.price) - Number(a.price));
-
-      container.innerHTML = sorted.map(srv => {
-        const isSelected = selectedService && selectedService.id === srv.id;
-        return `
-          <button type="button" onclick="selectService('${srv.id}')"
-            class="w-full text-left flex items-center justify-between px-4 py-3.5 rounded-2xl border transition-all active:scale-[0.99] ${
-              isSelected
-                ? 'gold-gradient text-white border-bronze-700 shadow-gold'
-                : 'bg-gradient-to-r from-[#FDF9F3] to-[#F3EAE0] border-bronze-400/50 text-bronze-800 hover:border-bronze-600'
-            }">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
-                isSelected
-                  ? 'bg-white/20 text-white border border-white/40'
-                  : 'bg-champagne-50 text-bronze-600 border border-bronze-400/50'
-              }">
-                ${getNailIconSvg(srv.icon)}
-              </div>
-              <div class="truncate">
-                <span class="block font-serif text-lg sm:text-xl font-bold leading-tight truncate">
-                  ${escapeHtml(srv.name)}
-                </span>
-                ${srv.subtitle ? `<span class="block text-xs font-medium leading-none mt-0.5 ${isSelected ? 'text-champagne-100' : 'text-bronze-600'}">${escapeHtml(srv.subtitle)}</span>` : ''}
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 pl-3 border-l shrink-0 ${isSelected ? 'border-white/30' : 'border-bronze-400/40'}">
-              <span class="font-serif text-lg sm:text-xl font-bold">
-                ${formatCurrency(srv.price)}
-              </span>
-              <i class="ph-fill ${isSelected ? 'ph-check-circle text-white' : 'ph-circle text-bronze-400'} text-lg"></i>
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function selectService(srvId) {
-      selectedService = servicesCatalog.find(s => s.id === srvId) || null;
-      renderServicesGrid();
-      updateSummaryCard();
-    }
-
-    // ==================== PASSO 2: GRADE DE HORÁRIOS, FOLGAS E REGRAS DE EXPEDIENTE ====================
-    function handleDateChange() {
-      loadSharedData();
-      const input = document.getElementById('booking-date');
-      selectedDate = input.value;
-      selectedTime = '';
-      updateDateLabel();
-      renderTimeSlots();
-      updateSummaryCard();
-    }
-
-    function updateDateLabel() {
-      const labelSpan = document.querySelector('#selected-date-label span');
-      if (labelSpan) {
-        labelSpan.textContent = selectedDate ? formatDateFull(selectedDate) : 'Selecione uma data acima';
-      }
-    }
-
-    function renderTimeSlots() {
-      const container = document.getElementById('time-slots-grid');
-      const noticeBox = document.getElementById('schedule-rule-notice');
-      const slotsHeader = document.getElementById('slots-header');
-      const today = getTodayISO();
+      // 3. Bloqueia horários já passados se for hoje
       const now = new Date();
-      const currentMinutes = now.getHours() * 60 + now.getMinutes();
-
-      if (!selectedDate) {
-        container.innerHTML = '';
-        if (noticeBox) noticeBox.innerHTML = '';
-        return;
+      if (dateISO === formatDateISO(now)) {
+        const currentMinutes = now.getHours() * 60 + now.getMinutes() + 30;
+        if (slotStart < currentMinutes) return true;
       }
 
-      // 1) Verifica se a data foi bloqueada pela Mylena no painel (Folga / Feriado / Indisponível)
-      const blockedInfo = getBlockedDateInfo(selectedDate);
-      if (blockedInfo) {
-        selectedTime = '';
-        updateSummaryCard();
-        if (slotsHeader) slotsHeader.classList.add('hidden');
-        if (noticeBox) noticeBox.innerHTML = '';
-        container.innerHTML = `
-          <div class="col-span-full rounded-2xl bg-rose-50/90 border border-rose-200 p-4 text-center space-y-1.5 animate-fade-in">
-            <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mx-auto">
-              <i class="ph-fill ph-lock-key text-xl"></i>
-            </div>
-            <p class="font-serif text-lg font-bold text-bronze-800">Agenda fechada nesta data</p>
-            <p class="text-xs text-bronze-700 font-medium">
-              Motivo: <strong>${escapeHtml(blockedInfo.reason)}</strong>
-            </p>
-            <p class="text-xs text-bronze-500 leading-relaxed pt-0.5">
-              Por favor, escolha outra data acima para visualizar os horários disponíveis.
-            </p>
-          </div>
-        `;
-        return;
-      }
-
-      // Identifica o dia da semana no fuso local (0 = Domingo, 3 = Quarta, 6 = Sábado)
-      const [selY, selM, selD] = selectedDate.split('-').map(Number);
-      const dayOfWeek = new Date(selY, selM - 1, selD).getDay();
-
-      // 2) Domingos (0) -> Estúdio fechado o dia inteiro
-      if (dayOfWeek === 0) {
-        selectedTime = '';
-        updateSummaryCard();
-        if (slotsHeader) slotsHeader.classList.add('hidden');
-        if (noticeBox) noticeBox.innerHTML = '';
-        container.innerHTML = `
-          <div class="col-span-full rounded-2xl bg-champagne-100 border border-champagne-300 p-4 text-center space-y-1.5 animate-fade-in">
-            <div class="w-10 h-10 rounded-full bg-champagne-200 text-bronze-700 flex items-center justify-center mx-auto">
-              <i class="ph-fill ph-calendar-x text-xl"></i>
-            </div>
-            <p class="font-serif text-lg font-bold text-bronze-800">Estúdio fechado aos domingos</p>
-            <p class="text-xs text-bronze-600 leading-relaxed">
-              Não realizamos atendimentos aos domingos. Por favor, selecione outra data acima para visualizar os horários disponíveis.
-            </p>
-          </div>
-        `;
-        return;
-      }
-
-      if (slotsHeader) slotsHeader.classList.remove('hidden');
-
-      // 3) Regras de horário limite por dia da semana
-      let maxAllowedMinutes = 19 * 60; // Segunda, Terça, Quinta e Sexta: 09:00 às 19:00
-      let ruleNoticeHtml = '';
-
-      if (dayOfWeek === 6) {
-        // Sábado: apenas até 13:00 inclusive
-        maxAllowedMinutes = 13 * 60;
-        ruleNoticeHtml = `
-          <p class="text-[11px] text-bronze-600 bg-champagne-100 border border-champagne-300 rounded-xl px-3 py-2 flex items-center gap-1.5">
-            <i class="ph-fill ph-info text-bronze-500 text-sm shrink-0"></i>
-            <span>Aos <strong>sábados</strong>, atendemos com expediente especial até às <strong>13:00</strong>.</span>
-          </p>
-        `;
-      } else if (dayOfWeek === 3) {
-        // Quarta-feira: apenas até 16:00 inclusive
-        maxAllowedMinutes = 16 * 60;
-        ruleNoticeHtml = `
-          <p class="text-[11px] text-bronze-600 bg-champagne-100 border border-champagne-300 rounded-xl px-3 py-2 flex items-center gap-1.5">
-            <i class="ph-fill ph-info text-bronze-500 text-sm shrink-0"></i>
-            <span>Às <strong>quartas-feiras</strong>, os atendimentos vão até às <strong>16:00</strong>.</span>
-          </p>
-        `;
-      }
-
-      if (noticeBox) noticeBox.innerHTML = ruleNoticeHtml;
-
-      // 4) Horários já ocupados na agenda compartilhada (status != 'cancelado')
-      const occupiedTimes = new Set(
-        allAppointments
-          .filter(a => a.date === selectedDate && a.status !== 'cancelado')
-          .map(a => a.time)
-      );
-
-      const availableSlotsForDay = TIME_SLOTS.filter(slot => {
-        const [hh, mm] = slot.split(':').map(Number);
-        return (hh * 60 + mm) <= maxAllowedMinutes;
-      });
-
-      const [selH, selMin] = selectedTime ? selectedTime.split(':').map(Number) : [0, 0];
-      if (
-        selectedTime &&
-        (occupiedTimes.has(selectedTime) || (selH * 60 + selMin) > maxAllowedMinutes)
-      ) {
-        selectedTime = '';
-        updateSummaryCard();
-      }
-
-      container.innerHTML = availableSlotsForDay.map(slot => {
-        const isOccupied = occupiedTimes.has(slot);
-        const [hh, mm] = slot.split(':').map(Number);
-        const slotMinutes = hh * 60 + mm;
-        const isPastToday = selectedDate === today && slotMinutes <= currentMinutes;
-
-        const disabled = isOccupied || isPastToday;
-        const isSelected = selectedTime === slot && !disabled;
-
-        if (disabled) {
-          return `
-            <div class="py-2.5 px-2 rounded-xl bg-champagne-200/70 border border-champagne-300 text-center opacity-65 cursor-not-allowed select-none">
-              <span class="block text-sm font-semibold text-bronze-400 line-through">${slot}</span>
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-bronze-500 mt-0.5">
-                ${isOccupied ? 'Ocupado' : 'Encerrado'}
-              </span>
-            </div>
-          `;
-        }
-
-        return `
-          <button type="button" onclick="selectTimeSlot('${slot}')"
-            class="py-2.5 px-2 rounded-xl border text-center transition-all active:scale-95 ${
-              isSelected
-                ? 'gold-gradient text-white border-bronze-700 shadow-gold font-bold'
-                : 'bg-white border-champagne-300 text-bronze-800 hover:border-bronze-500 font-semibold'
-            }">
-            <span class="block text-sm sm:text-base">${slot}</span>
-            <span class="block text-[10px] uppercase tracking-wider mt-0.5 ${isSelected ? 'text-champagne-100' : 'text-emerald-700'}">
-              ${isSelected ? 'Escolhido' : 'Livre'}
-            </span>
-          </button>
-        `;
-      }).join('');
+      return false;
     }
 
-    function selectTimeSlot(slot) {
-      selectedTime = slot;
-      renderTimeSlots();
-      updateSummaryCard();
-    }
-
-    // ==================== PASSO 3 E 4: DADOS, RESUMO E ENVIO ====================
-    function maskPhone(input) {
-      let v = input.value.replace(/\D/g, '');
-      if (v.length > 11) v = v.slice(0, 11);
-      if (v.length > 6) {
-        input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
-      } else if (v.length > 2) {
-        input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
-      } else if (v.length > 0) {
-        input.value = `(${v}`;
-      }
-    }
-
-    function selectColorSuggestion(text) {
-      const input = document.getElementById('client-color');
-      const current = input.value.trim();
-      if (!current) {
-        input.value = text;
-      } else if (!current.toLowerCase().includes(text.toLowerCase())) {
-        input.value = `${current}, ${text}`;
-      }
-      updateSummaryCard();
-    }
-
-    function focusCustomColor() {
-      const input = document.getElementById('client-color');
-      input.focus();
-    }
-
-    function updateSummaryCard() {
-      const srvEl = document.getElementById('summary-service');
-      const dtEl = document.getElementById('summary-datetime');
-      const priceEl = document.getElementById('summary-price');
-      const colorRow = document.getElementById('summary-color-row');
-      const colorEl = document.getElementById('summary-color');
-
-      if (selectedService) {
-        const fullLabel = selectedService.subtitle
-          ? `${selectedService.name} (${selectedService.subtitle})`
-          : selectedService.name;
-        srvEl.textContent = fullLabel;
-        priceEl.textContent = formatCurrency(selectedService.price);
-      } else {
-        srvEl.textContent = 'Selecione um serviço';
-        priceEl.textContent = 'R$ 0,00';
-      }
-
-      if (selectedDate && selectedTime) {
-        dtEl.textContent = `${formatDateShort(selectedDate)} às ${selectedTime}`;
-      } else if (selectedDate) {
-        dtEl.textContent = `${formatDateShort(selectedDate)} — Escolha o horário`;
-      } else {
-        dtEl.textContent = 'Escolha dia e horário';
-      }
-
-      const colorVal = document.getElementById('client-color').value.trim();
-      if (colorVal) {
-        colorRow.classList.remove('hidden');
-        colorRow.classList.add('flex');
-        colorEl.textContent = colorVal;
-      } else {
-        colorRow.classList.add('hidden');
-        colorRow.classList.remove('flex');
-      }
-    }
-
-    async function submitBooking() {
-      loadSharedData();
-      const name = document.getElementById('client-name').value.trim();
-      const phone = document.getElementById('client-phone').value.trim();
-      const color = document.getElementById('client-color').value.trim();
-      const notes = document.getElementById('client-notes').value.trim();
-
-      if (!selectedService) {
-        showToast('Por favor, escolha um serviço no Passo 1.', 'error');
+    // =========================================================================
+    // RENDERIZAÇÃO DA INTERFACE
+    // =========================================================================
+    function renderPortfolio() {
+      const section = document.getElementById('portfolioSection');
+      const grid = document.getElementById('portfolioGrid');
+      if (!state.portfolio || state.portfolio.length === 0) {
+        section.classList.add('hidden');
         return;
       }
-
-      if (!selectedDate || !selectedTime) {
-        showToast('Por favor, escolha a data e um horário livre no Passo 2.', 'error');
-        return;
-      }
-
-      // Valida se a data foi bloqueada pela Mylena
-      const blockedInfo = getBlockedDateInfo(selectedDate);
-      if (blockedInfo) {
-        showToast(`Esta data está indisponível (${blockedInfo.reason}). Escolha outro dia.`, 'error');
-        renderTimeSlots();
-        return;
-      }
-
-      // Validação das regras de dia da semana e horário limite
-      const [y, m, d] = selectedDate.split('-').map(Number);
-      const dow = new Date(y, m - 1, d).getDay();
-      const [hh, mm] = selectedTime.split(':').map(Number);
-      const mins = hh * 60 + mm;
-
-      if (dow === 0) {
-        showToast('Não atendemos aos domingos. Escolha outro dia.', 'error');
-        return;
-      }
-      if ((dow === 6 && mins > 13 * 60) || (dow === 3 && mins > 16 * 60)) {
-        showToast('Horário indisponível para este dia da semana.', 'error');
-        return;
-      }
-
-      // Verifica novamente se o horário não foi ocupado segundos antes
-      const alreadyBooked = allAppointments.some(
-        a => a.date === selectedDate && a.time === selectedTime && a.status !== 'cancelado'
-      );
-      if (alreadyBooked) {
-        showToast('Ops! Este horário acabou de ser reservado. Escolha outro horário livre.', 'error');
-        renderTimeSlots();
-        return;
-      }
-
-      if (!name) {
-        showToast('Por favor, informe o seu nome completo.', 'error');
-        document.getElementById('client-name').focus();
-        return;
-      }
-
-      if (phone.replace(/\D/g, '').length < 10) {
-        showToast('Por favor, informe um número de WhatsApp válido com DDD.', 'error');
-        document.getElementById('client-phone').focus();
-        return;
-      }
-
-      const fullServiceLabel = selectedService.subtitle
-        ? `${selectedService.name} (${selectedService.subtitle})`
-        : selectedService.name;
-
-      const newBooking = {
-        id: 'apt_' + Date.now(),
-        clientName: name,
-        phone: phone,
-        date: selectedDate,
-        time: selectedTime,
-        serviceName: fullServiceLabel,
-        price: Number(selectedService.price),
-        color: color,
-        notes: notes,
-        status: 'agendado',
-        source: 'cliente_online',
-        createdAt: Date.now()
-      };
-
-      await saveAppointmentToSharedStorage(newBooking);
-      showReceiptScreen(newBooking);
-    }
-
-    function showReceiptScreen(booking) {
-      document.getElementById('section-agendar').classList.add('hidden');
-      document.getElementById('section-meus').classList.add('hidden');
-      document.getElementById('section-receipt').classList.remove('hidden');
-
-      document.getElementById('receipt-name').textContent = booking.clientName;
-      document.getElementById('receipt-service').textContent = booking.serviceName;
-      document.getElementById('receipt-datetime').textContent = `${formatDateShort(booking.date)} às ${booking.time}`;
-      document.getElementById('receipt-price').textContent = formatCurrency(booking.price);
-
-      const colorBox = document.getElementById('receipt-color-box');
-      if (booking.color) {
-        colorBox.classList.remove('hidden');
-        colorBox.classList.add('flex');
-        document.getElementById('receipt-color').textContent = booking.color;
-      } else {
-        colorBox.classList.add('hidden');
-        colorBox.classList.remove('flex');
-      }
-
-      const waMsg = `Olá, Mylena! 💖 Acabei de agendar meu horário pelo site:\n\n` +
-        `👤 *Cliente:* ${booking.clientName}\n` +
-        `💅 *Serviço:* ${booking.serviceName}\n` +
-        `📅 *Data:* ${formatDateShort(booking.date)} às *${booking.time}*\n` +
-        (booking.color ? `🎨 *Cor/Estilo:* ${booking.color}\n` : '') +
-        `💰 *Valor:* ${formatCurrency(booking.price)}\n\n` +
-        `Aguardo confirmação! ✨`;
-
-      document.getElementById('whatsapp-receipt-link').href =
-        `https://wa.me/${MYLENA_WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast('Agendamento confirmado com sucesso! 💖');
-    }
-
-    function resetForNewBooking() {
-      selectedTime = '';
-      document.getElementById('client-color').value = '';
-      document.getElementById('client-notes').value = '';
-      document.getElementById('section-receipt').classList.add('hidden');
-      document.getElementById('section-agendar').classList.remove('hidden');
-      renderTimeSlots();
-      updateSummaryCard();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ==================== ABA 2: MEUS HORÁRIOS (PRIVACIDADE TOTAL + SEM CANCELAMENTO DIRETO) ====================
-    function switchTab(tab) {
-      const btnAgendar = document.getElementById('tab-btn-agendar');
-      const btnMeus = document.getElementById('tab-btn-meus');
-      const secAgendar = document.getElementById('section-agendar');
-      const secMeus = document.getElementById('section-meus');
-      const secReceipt = document.getElementById('section-receipt');
-
-      secReceipt.classList.add('hidden');
-
-      if (tab === 'agendar') {
-        secAgendar.classList.remove('hidden');
-        secMeus.classList.add('hidden');
-        btnAgendar.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-champagne-50 text-bronze-700 shadow-xs';
-        btnMeus.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-bronze-600 hover:text-bronze-800';
-        renderTimeSlots();
-      } else {
-        secAgendar.classList.add('hidden');
-        secMeus.classList.remove('hidden');
-        btnMeus.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-champagne-50 text-bronze-700 shadow-xs';
-        btnAgendar.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-bronze-600 hover:text-bronze-800';
-
-        // Pré-preenche se a cliente já digitou o telefone no formulário
-        const mainPhone = document.getElementById('client-phone').value;
-        const lookupInput = document.getElementById('lookup-phone');
-        if (!lookupInput.value && mainPhone) {
-          lookupInput.value = mainPhone;
-          searchMyAppointments(true);
-        }
-      }
-    }
-
-    function searchMyAppointments(silent = false) {
-      loadSharedData();
-      const rawPhone = document.getElementById('lookup-phone').value;
-      const digits = rawPhone.replace(/\D/g, '');
-      const listContainer = document.getElementById('my-appointments-list');
-      const today = getTodayISO();
-
-      if (digits.length < 8) {
-        if (!silent) showToast('Digite seu WhatsApp completo com DDD para consultar.', 'error');
-        return;
-      }
-
-      // Filtra apenas os agendamentos futuros/ativos pertencentes a este número (privacidade total)
-      const matches = allAppointments
-        .filter(a => {
-          const phoneDigits = (a.phone || '').replace(/\D/g, '');
-          const samePhone = phoneDigits.endsWith(digits.slice(-8));
-          const isFutureOrActive = a.date >= today && a.status !== 'cancelado';
-          return samePhone && isFutureOrActive;
-        })
-        .sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`));
-
-      if (matches.length === 0) {
-        listContainer.innerHTML = `
-          <div class="champagne-card rounded-3xl p-6 text-center shadow-soft animate-fade-in">
-            <i class="ph ph-calendar-blank text-3xl text-bronze-400 mb-2"></i>
-            <h3 class="font-serif text-xl font-bold text-bronze-700">Nenhum horário futuro encontrado</h3>
-            <p class="text-xs text-bronze-500 mt-1">
-              Não encontramos marcações futuras ativas vinculadas a este número de WhatsApp.
-            </p>
-          </div>
-        `;
-        return;
-      }
-
-      listContainer.innerHTML = matches.map(apt => {
-        const isCompleted = apt.status === 'concluido';
-
-        const statusBadge = isCompleted
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">Concluído</span>`
-          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-bronze-700 border border-bronze-400/30">Confirmado</span>`;
-
-        // Mensagem pronta da cliente solicitando alteração ou cancelamento diretamente à Mylena
-        const dateFormatted = formatDateShort(apt.date);
-        const requestMsg = `Olá, Mylena! Tudo bem? 💖\n\nSou *${apt.clientName}* e gostaria de solicitar a *alteração ou o cancelamento* do meu horário marcado:\n\n` +
-          `💅 *Serviço:* ${apt.serviceName}\n` +
-          `📅 *Data:* ${dateFormatted}\n` +
-          `⏰ *Horário:* ${apt.time}\n\n` +
-          `Podemos conversar por aqui para ajustar? Obrigada! ✨`;
-
-        const requestWaUrl = `https://wa.me/${MYLENA_WHATSAPP}?text=${encodeURIComponent(requestMsg)}`;
-
-        return `
-          <article class="champagne-card rounded-3xl p-4 sm:p-5 shadow-soft animate-fade-in">
-            <div class="flex items-center justify-between pb-3 border-b border-champagne-200">
-              <div class="flex items-center gap-2">
-                <span class="px-3 py-1 rounded-xl gold-gradient text-white font-bold text-xs sm:text-sm">
-                  ${escapeHtml(apt.time)}
-                </span>
-                <span class="text-xs font-semibold text-bronze-700 bg-champagne-100 px-2.5 py-1 rounded-lg border border-champagne-300">
-                  ${dateFormatted}
-                </span>
-              </div>
-              ${statusBadge}
-            </div>
-
-            <div class="py-3 space-y-1">
-              <div class="flex justify-between items-start gap-2">
-                <h3 class="font-serif text-xl font-bold text-bronze-800">
-                  ${escapeHtml(apt.serviceName)}
-                </h3>
-                <span class="font-serif text-lg font-bold text-bronze-700 shrink-0">
-                  ${formatCurrency(apt.price)}
-                </span>
-              </div>
-
-              <p class="text-xs text-bronze-600">
-                Cliente: <strong>${escapeHtml(apt.clientName)}</strong>
-              </p>
-
-              ${apt.color ? `
-                <p class="text-xs text-bronze-600">
-                  Cor / Estilo: <strong>${escapeHtml(apt.color)}</strong>
-                </p>
-              ` : ''}
-            </div>
-
-            ${!isCompleted ? `
-              <div class="pt-3 border-t border-champagne-200 space-y-2">
-                <a href="${requestWaUrl}" target="_blank" rel="noopener noreferrer"
-                  class="w-full py-2.5 px-4 rounded-xl bg-champagne-100 hover:bg-emerald-50 text-bronze-800 hover:text-emerald-800 border border-champagne-300 hover:border-emerald-300 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
-                  <i class="ph-fill ph-whatsapp-logo text-emerald-600 text-lg"></i>
-                  <span>Solicitar alteração ou cancelamento</span>
-                </a>
-                <p class="text-[11px] text-center text-bronze-500">
-                  Para cancelar ou reagendar, entre em contato diretamente com a Mylena pelo WhatsApp.
-                </p>
-              </div>
-            ` : ''}
-          </article>
-        `;
-      }).join('');
-    }
-
-    // ==================== NOTIFICAÇÕES TOAST ====================
-    function showToast(msg, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const isError = type === 'error';
-      el.className = `${isError ? 'bg-rose-800 border-rose-500' : 'bg-bronze-800 border-bronze-500'} text-champagne-50 border px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-2 animate-fade-in`;
-      el.innerHTML = `<i class="ph-fill ${isError ? 'ph-warning-circle text-rose-200' : 'ph-sparkle text-champagne-300'}"></i><span>${msg}</span>`;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => el.remove(), 300);
-      }, 3200);
-    }
-
-    // ==================== INICIALIZAÇÃO ====================
-    window.addEventListener('DOMContentLoaded', async () => {
-      loadSharedData();
-      renderServicesGrid();
-
-      const dateInput = document.getElementById('booking-date');
-      const today = getTodayISO();
-      const initialDate = getNextValidDateISO();
-      dateInput.min = today;
-      dateInput.value = initialDate;
-      selectedDate = initialDate;
-
-      updateDateLabel();
-      renderTimeSlots();
-      updateSummaryCard();
-
-      await syncFromFirebaseIfConfigured();
-    });
-  </script>
-</body>
-</html>
+      section.classList.remove('hidden');
+      grid.innerHTML = state.portfolio.map(item => `
+        <button type="button" onclick="sele
