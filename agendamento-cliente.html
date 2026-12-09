@@ -64,7 +64,6 @@
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
-  <!-- Cabeçalho Exclusivo -->
   <header class="bg-white border-b border-roseGold-100 sticky top-0 z-30 shadow-sm">
     <div class="max-w-xl mx-auto px-4 py-4 flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -83,37 +82,28 @@
     </div>
   </header>
 
-  <!-- Conteúdo Principal -->
   <main class="max-w-xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
 
-    <!-- Boas-vindas -->
     <section class="glass-card rounded-2xl p-5 shadow-sm">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <h2 class="font-serif text-2xl font-bold text-nude-900">Reserve seu momento de cuidado ✨</h2>
-          <p class="text-sm text-nude-800/80 mt-1 leading-relaxed">
-            Escolha o procedimento desejado, selecione o melhor dia e horário disponível e confirme seu agendamento em segundos.
-          </p>
-        </div>
-      </div>
+      <h2 class="font-serif text-2xl font-bold text-nude-900">Reserve seu momento de cuidado ✨</h2>
+      <p class="text-sm text-nude-800/80 mt-1 leading-relaxed">
+        Escolha o procedimento desejado, selecione o melhor dia e horário disponível e confirme seu agendamento em segundos.
+      </p>
     </section>
 
-    <!-- Galeria de Inspirações / Portfólio -->
     <section id="portfolioSection" class="space-y-2.5">
       <div class="flex items-center justify-between px-1">
         <h3 class="text-xs font-bold uppercase tracking-wider text-roseGold-700 flex items-center gap-1.5">
           <i class="ph-fill ph-sparkle text-roseGold-500"></i>
-          Inspirações & Trabalhos Recentes
+          Inspirações &amp; Trabalhos Recentes
         </h3>
         <span class="text-[11px] text-nude-800/60">Toque para selecionar referência</span>
       </div>
       <div id="portfolioGrid" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
 
-    <!-- Formulário de Agendamento -->
     <form id="bookingForm" class="space-y-6">
 
-      <!-- Passo 1: Serviço -->
       <section class="glass-card rounded-2xl p-5 shadow-sm space-y-3">
         <div class="flex items-center gap-2">
           <span class="w-6 h-6 rounded-full bg-roseGold-600 text-white text-xs font-bold flex items-center justify-center">1</span>
@@ -122,7 +112,6 @@
         <div id="servicesList" class="grid grid-cols-1 gap-2.5"></div>
       </section>
 
-      <!-- Passo 2: Data -->
       <section class="glass-card rounded-2xl p-5 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -134,7 +123,6 @@
         <div id="datesScroll" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
       </section>
 
-      <!-- Passo 3: Horário -->
       <section class="glass-card rounded-2xl p-5 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -146,7 +134,6 @@
         <div id="slotsContainer" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
       </section>
 
-      <!-- Passo 4: Seus Dados -->
       <section class="glass-card rounded-2xl p-5 shadow-sm space-y-4">
         <div class="flex items-center gap-2">
           <span class="w-6 h-6 rounded-full bg-roseGold-600 text-white text-xs font-bold flex items-center justify-center">4</span>
@@ -173,7 +160,6 @@
           </div>
         </div>
 
-        <!-- Aviso de Sinal (se configurado pela Mylena) -->
         <div id="preDepositNotice" class="hidden rounded-xl bg-roseGold-50 border border-roseGold-200 p-3 text-xs text-roseGold-900 flex items-start gap-2.5">
           <i class="ph-fill ph-info text-roseGold-600 text-base mt-0.5 shrink-0"></i>
           <p id="preDepositText"></p>
@@ -187,7 +173,6 @@
       </section>
     </form>
 
-    <!-- Tela de Sucesso + Cartão de Sinal / Chave Pix -->
     <section id="confirmationCard" class="hidden glass-card rounded-2xl p-6 shadow-md border-2 border-roseGold-300 space-y-5">
       <div class="text-center space-y-2">
         <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl">
@@ -199,7 +184,6 @@
 
       <div id="summaryDetails" class="rounded-xl bg-nude-50 border border-nude-200 p-4 space-y-2 text-sm"></div>
 
-      <!-- Bloco de Sinal / Pix -->
       <div id="pixCard" class="rounded-xl bg-roseGold-50 border border-roseGold-200 p-4 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-roseGold-800 flex items-center gap-1.5">
@@ -239,38 +223,7 @@
     <p class="mt-0.5">Atendimento com hora marcada • Cuidado em cada detalhe</p>
   </footer>
 
-  <!-- Firebase SDK (compatível com a configuração do painel administrativo) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
   <script>
-    // =========================================================================
-    // CONFIGURAÇÃO DO FIREBASE (Cole aqui o mesmo firebaseConfig do index.html)
-    // =========================================================================
-    const firebaseConfig = {
-      // apiKey: "SUA_API_KEY",
-      // authDomain: "SEU_PROJETO.firebaseapp.com",
-      // projectId: "SEU_PROJETO",
-      // storageBucket: "SEU_PROJETO.appspot.com",
-      // messagingSenderId: "000000000000",
-      // appId: "1:000000000000:web:000000000000"
-    };
-
-    let db = null;
-    const isFirebaseConfigured = Boolean(firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId);
-    if (isFirebaseConfigured) {
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-        db = firebase.firestore();
-        document.getElementById('cloudBadge').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Sincronizado em Tempo Real';
-      } catch (e) {
-        console.warn('Firebase não inicializado, usando armazenamento local:', e);
-      }
-    }
-
-    // =========================================================================
-    // CHAVES DE SINCRONIZAÇÃO COM O PAINEL DA MYLENA (index.html)
-    // =========================================================================
     const STORAGE_KEYS = {
       APPOINTMENTS: 'mylena_appointments_v2',
       BLOCKED_DAYS: 'mylena_blocked_days_v2',
@@ -290,9 +243,8 @@
       { id: 'srv-5', name: 'Remoção Segura + Hidratação', price: 45, durationMinutes: 60, desc: 'Remoção sem danificar a lâmina natural com tratamento.' }
     ];
 
-    // Grade padrão por dia da semana (0=Dom ... 6=Sáb) — editável apenas no painel da Mylena
     const DEFAULT_SCHEDULE = {
-      0: [], // Domingo fechado
+      0: [],
       1: ['09:00', '11:00', '14:00', '16:00', '18:00'],
       2: ['09:00', '11:00', '14:00', '16:00', '18:00'],
       3: ['09:00', '11:00', '14:00', '16:00', '18:00'],
@@ -329,55 +281,58 @@
       policyText: 'Para confirmar sua reserva na agenda, realize o sinal via Pix e envie o comprovante no WhatsApp.'
     };
 
-    // Estado reativo da aplicação
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
     let state = {
-      services: JSON.parse(localStorage.getItem(STORAGE_KEYS.SERVICES)) || DEFAULT_SERVICES,
-      scheduleConfig: JSON.parse(localStorage.getItem(STORAGE_KEYS.SCHEDULE_CONFIG)) || DEFAULT_SCHEDULE,
-      blockedDays: JSON.parse(localStorage.getItem(STORAGE_KEYS.BLOCKED_DAYS)) || [],
-      blockedSlots: JSON.parse(localStorage.getItem(STORAGE_KEYS.BLOCKED_SLOTS)) || [],
-      appointments: JSON.parse(localStorage.getItem(STORAGE_KEYS.APPOINTMENTS)) || [],
-      portfolio: JSON.parse(localStorage.getItem(STORAGE_KEYS.PORTFOLIO)) || DEFAULT_PORTFOLIO,
-      pixConfig: JSON.parse(localStorage.getItem(STORAGE_KEYS.PIX_CONFIG)) || DEFAULT_PIX_CONFIG,
+      services: safeLoad(STORAGE_KEYS.SERVICES, DEFAULT_SERVICES),
+      scheduleConfig: safeLoad(STORAGE_KEYS.SCHEDULE_CONFIG, DEFAULT_SCHEDULE),
+      blockedDays: safeLoad(STORAGE_KEYS.BLOCKED_DAYS, []),
+      blockedSlots: safeLoad(STORAGE_KEYS.BLOCKED_SLOTS, []),
+      appointments: safeLoad(STORAGE_KEYS.APPOINTMENTS, []),
+      portfolio: safeLoad(STORAGE_KEYS.PORTFOLIO, DEFAULT_PORTFOLIO),
+      pixConfig: safeLoad(STORAGE_KEYS.PIX_CONFIG, DEFAULT_PIX_CONFIG),
       studioWhatsapp: localStorage.getItem(STORAGE_KEYS.STUDIO_WHATSAPP) || '5521999999999',
       selectedServiceId: null,
       selectedDate: null,
       selectedTime: null
     };
 
-    // Utilitários de hora e data
     function timeToMinutes(hhmm) {
-      const [h, m] = hhmm.split(':').map(Number);
-      return h * 60 + m;
+      const parts = String(hhmm).split(':').map(Number);
+      return (parts[0] || 0) * 60 + (parts[1] || 0);
     }
 
     function formatDateISO(dateObj) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
       const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return y + '-' + m + '-' + d;
     }
 
     function formatDateBR(isoStr) {
-      const [y, m, d] = isoStr.split('-');
-      return `${d}/${m}/${y}`;
+      const parts = isoStr.split('-');
+      return parts[2] + '/' + parts[1] + '/' + parts[0];
     }
 
     const WEEKDAYS_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
     const MONTHS_SHORT = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 
-    // =========================================================================
-    // VERIFICAÇÃO DE DISPONIBILIDADE (Considera dia fechado, bloqueios avulsos
-    // e agendamentos prolongados pela Mylena no painel administrativo)
-    // =========================================================================
     function isSlotUnavailable(dateISO, slotTime) {
       const slotStart = timeToMinutes(slotTime);
-      const selectedService = state.services.find(s => s.id === state.selectedServiceId);
+      const selectedService = state.services.find(function(s) { return s.id === state.selectedServiceId; });
       const newDuration = selectedService ? (Number(selectedService.durationMinutes) || 90) : 90;
       const slotEnd = slotStart + newDuration;
 
-      // 1. Verifica bloqueios de faixa horária avulsa criados pela Mylena
-      const dayBlockedSlots = state.blockedSlots.filter(b => b.date === dateISO);
-      for (const blk of dayBlockedSlots) {
+      const dayBlockedSlots = state.blockedSlots.filter(function(b) { return b.date === dateISO; });
+      for (let i = 0; i < dayBlockedSlots.length; i++) {
+        const blk = dayBlockedSlots[i];
         if (blk.time && blk.time === slotTime && !blk.startTime) return true;
         if (blk.startTime && blk.endTime) {
           const bStart = timeToMinutes(blk.startTime);
@@ -386,21 +341,16 @@
         }
       }
 
-      // 2. Verifica agendamentos existentes (incluindo extensão de tempo feita pela Mylena)
-      const dayAppointments = state.appointments.filter(a => a.date === dateISO && a.status !== 'cancelado');
-      for (const apt of dayAppointments) {
+      const dayAppointments = state.appointments.filter(function(a) { return a.date === dateISO && a.status !== 'cancelado'; });
+      for (let i = 0; i < dayAppointments.length; i++) {
+        const apt = dayAppointments[i];
         const aptStart = timeToMinutes(apt.time);
         const baseDur = Number(apt.durationMinutes) || 90;
         const extraDur = Number(apt.extraMinutes) || 0;
         const aptEnd = aptStart + baseDur + extraDur;
-
-        // Sobreposição de intervalos
-        if (slotStart < aptEnd && slotEnd > aptStart) {
-          return true;
-        }
+        if (slotStart < aptEnd && slotEnd > aptStart) return true;
       }
 
-      // 3. Bloqueia horários já passados se for hoje
       const now = new Date();
       if (dateISO === formatDateISO(now)) {
         const currentMinutes = now.getHours() * 60 + now.getMinutes() + 30;
@@ -410,9 +360,6 @@
       return false;
     }
 
-    // =========================================================================
-    // RENDERIZAÇÃO DA INTERFACE
-    // =========================================================================
     function renderPortfolio() {
       const section = document.getElementById('portfolioSection');
       const grid = document.getElementById('portfolioGrid');
@@ -421,5 +368,278 @@
         return;
       }
       section.classList.remove('hidden');
-      grid.innerHTML = state.portfolio.map(item => `
-        <button type="button" onclick="sele
+      grid.innerHTML = state.portfolio.map(function(item) {
+        const safeTitle = String(item.title || '').replace(/"/g, '&quot;');
+        return '<button type="button" data-title="' + safeTitle + '" onclick="selectInspiration(this.dataset.title)"' +
+          ' class="shrink-0 w-36 rounded-2xl overflow-hidden bg-white border border-roseGold-100 shadow-sm text-left group hover:border-roseGold-400 transition">' +
+          '<div class="h-28 w-full overflow-hidden bg-roseGold-50">' +
+            '<img src="' + item.imageUrl + '" alt="' + safeTitle + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />' +
+          '</div>' +
+          '<div class="p-2.5">' +
+            '<span class="text-[10px] font-bold uppercase tracking-wider text-roseGold-600 block">' + (item.tag || 'Inspiração') + '</span>' +
+            '<p class="text-xs font-semibold text-nude-900 truncate mt-0.5">' + item.title + '</p>' +
+          '</div>' +
+        '</button>';
+      }).join('');
+    }
+
+    window.selectInspiration = function(title) {
+      const notesEl = document.getElementById('clientNotes');
+      const prefix = 'Inspiração escolhida: ' + title;
+      if (notesEl.value.indexOf(prefix) === -1) {
+        notesEl.value = notesEl.value ? (prefix + ' • ' + notesEl.value) : prefix;
+      }
+      notesEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      notesEl.focus();
+    };
+
+    function renderServices() {
+      const list = document.getElementById('servicesList');
+      if (!state.selectedServiceId && state.services.length > 0) {
+        state.selectedServiceId = state.services[0].id;
+      }
+      list.innerHTML = state.services.map(function(srv) {
+        const active = srv.id === state.selectedServiceId;
+        const cardCls = active
+          ? 'border-roseGold-500 bg-roseGold-50/70 ring-1 ring-roseGold-500'
+          : 'border-nude-200 bg-white hover:border-roseGold-300';
+        const dotCls = active ? 'bg-roseGold-600 text-white' : 'border border-nude-300';
+        const priceTxt = 'R$ ' + Number(srv.price).toFixed(2).replace('.', ',');
+
+        return '<button type="button" onclick="chooseService('' + srv.id + '')"' +
+          ' class="w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-3 ' + cardCls + '">' +
+          '<div class="space-y-0.5">' +
+            '<p class="font-semibold text-sm text-nude-900">' + srv.name + '</p>' +
+            (srv.desc ? '<p class="text-xs text-nude-800/70">' + srv.desc + '</p>' : '') +
+            '<span class="inline-flex items-center gap-1 text-[11px] text-roseGold-700 font-medium pt-0.5">' +
+              '<i class="ph ph-clock"></i> Duração média: ' + srv.durationMinutes + ' min' +
+            '</span>' +
+          '</div>' +
+          '<div class="text-right shrink-0">' +
+            '<span class="font-bold text-sm text-roseGold-700">' + priceTxt + '</span>' +
+            '<div class="mt-1 flex justify-end">' +
+              '<span class="w-5 h-5 rounded-full flex items-center justify-center ' + dotCls + '">' +
+                (active ? '<i class="ph-bold ph-check text-xs"></i>' : '') +
+              '</span>' +
+            '</div>' +
+          '</div>' +
+        '</button>';
+      }).join('');
+    }
+
+    window.chooseService = function(id) {
+      state.selectedServiceId = id;
+      state.selectedTime = null;
+      renderServices();
+      renderSlots();
+    };
+
+    function renderDates() {
+      const container = document.getElementById('datesScroll');
+      const today = new Date();
+      const days = [];
+
+      for (let i = 0; i < 30; i++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() + i);
+        const iso = formatDateISO(d);
+        const weekday = d.getDay();
+        const configuredSlots = state.scheduleConfig[weekday] || [];
+        const isClosedDay = state.blockedDays.indexOf(iso) !== -1 || configuredSlots.length === 0;
+        days.push({ date: d, iso: iso, weekday: weekday, isClosedDay: isClosedDay });
+      }
+
+      if (!state.selectedDate) {
+        const firstOpen = days.find(function(d) { return !d.isClosedDay; }) || days[0];
+        state.selectedDate = firstOpen.iso;
+      }
+
+      const selectedObj = days.find(function(d) { return d.iso === state.selectedDate; });
+      document.getElementById('selectedDateLabel').textContent = selectedObj ? formatDateBR(selectedObj.iso) : '';
+
+      container.innerHTML = days.map(function(item) {
+        const active = item.iso === state.selectedDate;
+        const dayNum = String(item.date.getDate()).padStart(2, '0');
+        const monthName = MONTHS_SHORT[item.date.getMonth()];
+        const weekName = WEEKDAYS_SHORT[item.weekday];
+
+        const btnStyle = item.isClosedDay
+          ? 'border-nude-200 bg-nude-100/70 text-nude-800/35 cursor-not-allowed'
+          : active
+            ? 'border-roseGold-600 bg-roseGold-600 text-white shadow-sm'
+            : 'border-roseGold-100 bg-white text-nude-900 hover:border-roseGold-400';
+
+        const topTxt = active ? 'text-roseGold-100' : 'text-roseGold-600';
+        const botTxt = active ? 'text-roseGold-100' : 'text-nude-800/60';
+        const attr = item.isClosedDay ? 'disabled' : 'onclick="chooseDate('' + item.iso + '')"';
+
+        return '<button type="button" ' + attr +
+          ' class="shrink-0 w-16 py-2.5 px-2 rounded-xl border text-center transition flex flex-col items-center ' + btnStyle + '">' +
+          '<span class="text-[10px] font-semibold uppercase tracking-wide ' + topTxt + '">' + weekName + '</span>' +
+          '<span class="text-lg font-bold leading-tight my-0.5">' + dayNum + '</span>' +
+          '<span class="text-[10px] ' + botTxt + '">' + (item.isClosedDay ? 'Fechado' : monthName) + '</span>' +
+        '</button>';
+      }).join('');
+    }
+
+    window.chooseDate = function(iso) {
+      state.selectedDate = iso;
+      state.selectedTime = null;
+      renderDates();
+      renderSlots();
+    };
+
+    function renderSlots() {
+      const container = document.getElementById('slotsContainer');
+      if (!state.selectedDate) return;
+
+      const parts = state.selectedDate.split('-').map(Number);
+      const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+      const weekday = dateObj.getDay();
+      const baseSlots = (state.scheduleConfig[weekday] || []).slice().sort();
+
+      if (state.blockedDays.indexOf(state.selectedDate) !== -1 || baseSlots.length === 0) {
+        container.innerHTML = '<div class="col-span-full text-center py-6 px-3 rounded-xl bg-nude-50 border border-nude-200 text-xs text-nude-800/70">Agenda fechada nesta data. Selecione outro dia acima.</div>';
+        return;
+      }
+
+      container.innerHTML = baseSlots.map(function(time) {
+        const busy = isSlotUnavailable(state.selectedDate, time);
+        const active = state.selectedTime === time && !busy;
+        const btnCls = busy
+          ? 'border-nude-200 bg-nude-100 text-nude-800/35 line-through cursor-not-allowed'
+          : active
+            ? 'border-roseGold-600 bg-roseGold-600 text-white shadow-sm'
+            : 'border-roseGold-200 bg-white text-nude-900 hover:border-roseGold-500';
+        const attr = busy ? 'disabled' : 'onclick="chooseTime('' + time + '')"';
+
+        return '<button type="button" ' + attr + ' class="py-2.5 px-2 rounded-xl border text-xs font-semibold transition ' + btnCls + '">' + time + '</button>';
+      }).join('');
+    }
+
+    window.chooseTime = function(time) {
+      state.selectedTime = time;
+      renderSlots();
+    };
+
+    function renderPreDepositBanner() {
+      const notice = document.getElementById('preDepositNotice');
+      const text = document.getElementById('preDepositText');
+      if (state.pixConfig && state.pixConfig.enabled && state.pixConfig.pixKey) {
+        notice.classList.remove('hidden');
+        text.textContent = 'Reserva mediante sinal de ' + (state.pixConfig.depositValue || 'R$ 30,00') + ' via Pix. A chave Pix será exibida na próxima tela após confirmar.';
+      } else {
+        notice.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      if (!state.selectedServiceId || !state.selectedDate || !state.selectedTime) {
+        alert('Por favor, selecione o procedimento, a data e um horário disponível.');
+        return;
+      }
+
+      if (isSlotUnavailable(state.selectedDate, state.selectedTime)) {
+        alert('Este horário acabou de ser ocupado. Por favor, escolha outro horário disponível.');
+        renderSlots();
+        return;
+      }
+
+      const clientName = document.getElementById('clientName').value.trim();
+      const clientPhone = document.getElementById('clientPhone').value.trim();
+      const clientNotes = document.getElementById('clientNotes').value.trim();
+      const service = state.services.find(function(s) { return s.id === state.selectedServiceId; });
+
+      const newAppointment = {
+        id: 'apt-' + Date.now(),
+        clientName: clientName,
+        clientPhone: clientPhone,
+        serviceId: service.id,
+        serviceName: service.name,
+        price: Number(service.price),
+        durationMinutes: Number(service.durationMinutes) || 90,
+        extraMinutes: 0,
+        date: state.selectedDate,
+        time: state.selectedTime,
+        notes: clientNotes,
+        status: 'confirmado',
+        createdAt: new Date().toISOString()
+      };
+
+      state.appointments.push(newAppointment);
+      localStorage.setItem(STORAGE_KEYS.APPOINTMENTS, JSON.stringify(state.appointments));
+      showConfirmation(newAppointment);
+    });
+
+    function showConfirmation(apt) {
+      document.getElementById('bookingForm').classList.add('hidden');
+      document.getElementById('portfolioSection').classList.add('hidden');
+      const card = document.getElementById('confirmationCard');
+      card.classList.remove('hidden');
+
+      document.getElementById('summaryDetails').innerHTML =
+        '<div class="flex justify-between"><span class="text-nude-800/70">Cliente:</span><strong class="text-nude-900">' + apt.clientName + '</strong></div>' +
+        '<div class="flex justify-between"><span class="text-nude-800/70">Procedimento:</span><strong class="text-nude-900">' + apt.serviceName + '</strong></div>' +
+        '<div class="flex justify-between"><span class="text-nude-800/70">Data e Hora:</span><strong class="text-roseGold-700">' + formatDateBR(apt.date) + ' às ' + apt.time + '</strong></div>' +
+        '<div class="flex justify-between"><span class="text-nude-800/70">Valor Total:</span><strong class="text-nude-900">R$ ' + apt.price.toFixed(2).replace('.', ',') + '</strong></div>' +
+        (apt.notes ? '<div class="pt-1 border-t border-nude-200 text-xs text-nude-800/80"><strong>Obs:</strong> ' + apt.notes + '</div>' : '');
+
+      const pixCard = document.getElementById('pixCard');
+      if (state.pixConfig && state.pixConfig.enabled && state.pixConfig.pixKey) {
+        pixCard.classList.remove('hidden');
+        document.getElementById('pixAmountBadge').textContent = state.pixConfig.depositValue || 'Sinal';
+        document.getElementById('pixPolicyDescription').textContent = state.pixConfig.policyText || '';
+        document.getElementById('pixKeyDisplay').textContent = state.pixConfig.pixKey;
+      } else {
+        pixCard.classList.add('hidden');
+      }
+
+      const phoneClean = (state.studioWhatsapp || '5521999999999').replace(/\D/g, '');
+      const lines = [
+        'Olá Mylena! Acabei de agendar pelo site ✨',
+        '*Cliente:* ' + apt.clientName,
+        '*Procedimento:* ' + apt.serviceName,
+        '*Data:* ' + formatDateBR(apt.date) + ' às ' + apt.time
+      ];
+      if (apt.notes) lines.push('*Observação:* ' + apt.notes);
+      lines.push('Segue meu comprovante do sinal!');
+
+      document.getElementById('whatsappConfirmBtn').href = 'https://wa.me/' + phoneClean + '?text=' + encodeURIComponent(lines.join('
+'));
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('copyPixBtn').addEventListener('click', function() {
+      const key = document.getElementById('pixKeyDisplay').textContent.trim();
+      const label = document.getElementById('copyPixLabel');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key).then(function() {
+          label.textContent = 'Chave copiada!';
+          setTimeout(function() { label.textContent = 'Copiar chave Pix'; }, 2500);
+        });
+      }
+    });
+
+    document.getElementById('newBookingBtn').addEventListener('click', function() {
+      state.selectedTime = null;
+      document.getElementById('confirmationCard').classList.add('hidden');
+      document.getElementById('bookingForm').classList.remove('hidden');
+      renderPortfolio();
+      renderDates();
+      renderSlots();
+    });
+
+    function renderAll() {
+      renderPortfolio();
+      renderServices();
+      renderDates();
+      renderSlots();
+      renderPreDepositBanner();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

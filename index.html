@@ -1,353 +1,718 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mylena Santos — Nail Designer | Painel Administrativo</title>
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Playfair Display, Cormorant Garamond & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Phosphor Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            champagne: {
-              50: '#FFFDFB',
-              100: '#FAF6F0',
-              200: '#F3EAE0',
-              300: '#E5D5C3',
-              400: '#D1BA9F',
-            },
-            bronze: {
-              400: '#C5A059',
-              500: '#B08A47',
-              600: '#8C6D3F',
-              700: '#735730',
-              800: '#543E20',
-            },
-            rosegold: {
-              100: '#F9ECEA',
-              200: '#F2D7D3',
-              400: '#D49A93',
-              600: '#B06E66',
-            }
-          },
           fontFamily: {
-            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
-            script: ['"Cormorant Garamond"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
-          boxShadow: {
-            'soft': '0 4px 20px -2px rgba(140, 109, 63, 0.08)',
-            'gold': '0 8px 24px -4px rgba(140, 109, 63, 0.25)',
+          colors: {
+            roseGold: {
+              50: '#fdf8f7', 100: '#faefed', 200: '#f4dcd8', 300: '#eabfb8',
+              400: '#dd988d', 500: '#c9786b', 600: '#b35c4f', 700: '#96493d',
+              800: '#7c3f35', 900: '#67372f',
+            },
+            nude: { 50: '#faf8f6', 100: '#f3eee9', 200: '#e6ddd4', 800: '#4a413b', 900: '#2e2723' }
           }
         }
       }
-    }
+    };
   </script>
-
   <style>
-    body {
-      background-color: #FAF6F0;
-      color: #4A3728;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .gold-gradient {
-      background: linear-gradient(135deg, #C5A059 0%, #8C6D3F 100%);
-    }
-    .gold-gradient:hover {
-      background: linear-gradient(135deg, #B08A47 0%, #735730 100%);
-    }
-
-    .champagne-card {
-      background-color: #FFFDFB;
-      border: 1px solid #E5D5C3;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
+    body { background-color: #faf8f6; color: #2e2723; -webkit-tap-highlight-color: transparent; }
+    .card { background: #ffffff; border: 1px solid #f4dcd8; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen pb-28 selection:bg-bronze-600 selection:text-white">
+<body class="font-sans min-h-screen pb-24">
 
-  <!-- Toast / Notificação Flutuante -->
-  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
-
-  <!-- Cabeçalho Administrativo -->
-  <header class="relative bg-gradient-to-b from-[#F3EAE0] via-[#F7EFE8] to-[#FAF6F0] border-b border-champagne-300 pt-5 pb-6 px-4 overflow-hidden">
-    <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full border border-bronze-400/25 pointer-events-none"></div>
-    <div class="absolute -bottom-16 -left-12 w-48 h-48 rounded-full border border-rosegold-400/25 pointer-events-none"></div>
-
-    <div class="max-w-2xl mx-auto relative z-10">
-      <!-- Barra Superior: Botão Nuvem Firebase + Monograma + Status -->
-      <div class="flex items-center justify-between mb-1">
-        <button onclick="openFirebaseModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-champagne-50 text-bronze-700 border border-champagne-300 hover:bg-champagne-200 transition-colors shadow-2xs" title="Configurar sincronização em nuvem Firebase">
-          <i class="ph-fill ph-cloud-arrow-up text-bronze-600 text-sm"></i>
-          <span>Nuvem</span>
-        </button>
-
-        <div class="flex flex-col items-center">
-          <svg class="w-16 h-12 text-bronze-600 drop-shadow-sm" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <text x="16" y="62" font-family="'Playfair Display', serif" font-weight="700" font-size="56" fill="url(#goldGrad)">M</text>
-            <text x="64" y="68" font-family="'Playfair Display', serif" font-weight="700" font-size="56" fill="url(#goldGrad)">S</text>
-            <path d="M68 56C68 53.5 65.8 52 64 53.5C62.2 52 60 53.5 60 56C60 59 64 62 64 62C64 62 68 59 68 56Z" stroke="#8C6D3F" stroke-width="1.8" fill="#FFFDFB"/>
-            <defs>
-              <linearGradient id="goldGrad" x1="15" y1="10" x2="105" y2="75" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#C5A059"/>
-                <stop offset="0.5" stop-color="#8C6D3F"/>
-                <stop offset="1" stop-color="#735730"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-
-        <span id="sync-status-badge" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-champagne-50 text-bronze-700 border border-champagne-300 shadow-2xs">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>Ativo</span>
-        </span>
-      </div>
-
-      <!-- Identidade da Profissional -->
-      <div class="text-center">
-        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-bronze-700 tracking-tight leading-tight">
-          Mylena Santos
-        </h1>
-        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.28em] text-bronze-500 uppercase mt-0.5">
-          Nail Designer • Gestão Completa
-        </p>
-        <div class="flex items-center justify-center gap-2 my-1.5">
-          <span class="h-[1px] w-10 bg-bronze-400/50"></span>
-          <i class="ph-fill ph-heart text-[10px] text-rosegold-600"></i>
-          <span class="h-[1px] w-10 bg-bronze-400/50"></span>
+  <header class="bg-white border-b border-roseGold-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-roseGold-600 to-roseGold-400 text-white flex items-center justify-center font-serif text-lg font-bold">MS</div>
+        <div>
+          <h1 class="font-serif text-xl font-bold text-nude-900 leading-none">Mylena Santos</h1>
+          <p class="text-[11px] text-roseGold-600 font-semibold uppercase tracking-wider mt-0.5">Painel Administrativo</p>
         </div>
       </div>
-
-      <!-- Resumo Financeiro Superior: Faturamento Bruto Mês | Custos Mês | Lucro Líquido Real -->
-      <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-4">
-        <div class="champagne-card rounded-2xl p-3 text-center shadow-soft">
-          <span class="block text-[10px] sm:text-[11px] font-bold text-bronze-600 uppercase tracking-wider">Bruto Mês</span>
-          <span id="stat-month-gross" class="block font-serif text-base sm:text-xl font-bold text-bronze-800 mt-1">R$ 0,00</span>
-          <span id="stat-today-subtitle" class="block text-[10px] text-bronze-500 mt-0.5">Hoje: 0 atend.</span>
-        </div>
-        <div class="champagne-card rounded-2xl p-3 text-center shadow-soft">
-          <span class="block text-[10px] sm:text-[11px] font-bold text-rose-700 uppercase tracking-wider">Custos Mês</span>
-          <span id="stat-month-expenses" class="block font-serif text-base sm:text-xl font-bold text-rose-700 mt-1">R$ 0,00</span>
-          <span class="block text-[10px] text-bronze-500 mt-0.5">materiais/gastos</span>
-        </div>
-        <div class="champagne-card rounded-2xl p-3 text-center shadow-soft bg-gradient-to-b from-[#FFFDFB] to-emerald-50/40 border-emerald-200/80">
-          <span class="block text-[10px] sm:text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Lucro Líquido</span>
-          <span id="stat-month-net" class="block font-serif text-base sm:text-xl font-bold text-emerald-700 mt-1">R$ 0,00</span>
-          <span class="block text-[10px] text-emerald-700/80 mt-0.5">saldo real</span>
-        </div>
-      </div>
+      <a href="agendamento-cliente.html" target="_blank" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-roseGold-50 text-roseGold-700 border border-roseGold-200 flex items-center gap-1.5">
+        <i class="ph-bold ph-arrow-square-out"></i> Ver Link Cliente
+      </a>
     </div>
+
+    <nav class="max-w-3xl mx-auto px-3 pb-2 flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button type="button" onclick="switchTab('agenda')" id="tab-agenda" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-roseGold-600 text-white">Agenda</button>
+      <button type="button" onclick="switchTab('horarios')" id="tab-horarios" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-nude-100 text-nude-800">Horários &amp; Bloqueios</button>
+      <button type="button" onclick="switchTab('clientes')" id="tab-clientes" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-nude-100 text-nude-800">Fichas &amp; Manutenção</button>
+      <button type="button" onclick="switchTab('financeiro')" id="tab-financeiro" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-nude-100 text-nude-800">Financeiro</button>
+      <button type="button" onclick="switchTab('studio')" id="tab-studio" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-nude-100 text-nude-800">Serviços, Pix &amp; Fotos</button>
+    </nav>
   </header>
 
-  <!-- Conteúdo Principal -->
-  <main class="max-w-2xl mx-auto px-4 pt-5">
+  <main class="max-w-3xl mx-auto px-4 py-5 space-y-5">
 
-    <!-- Navegação Principal (5 Abas com rolagem horizontal suave em telas menores) -->
-    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1.5 bg-champagne-200 rounded-2xl border border-champagne-300 mb-5">
-      <button onclick="switchMainView('agenda')" id="nav-agenda" class="nav-main-btn shrink-0 flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-champagne-50 text-bronze-800 shadow-xs">
-        <i class="ph-fill ph-calendar-heart text-base text-bronze-600"></i>
-        <span>Agenda</span>
-      </button>
-      <button onclick="switchMainView('horarios')" id="nav-horarios" class="nav-main-btn shrink-0 flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-bronze-600 hover:text-bronze-800">
-        <i class="ph-fill ph-clock-countdown text-base text-bronze-600"></i>
-        <span>Horários & Folgas</span>
-      </button>
-      <button onclick="switchMainView('clientes')" id="nav-clientes" class="nav-main-btn shrink-0 flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-bronze-600 hover:text-bronze-800 relative">
-        <i class="ph-fill ph-users-three text-base text-bronze-600"></i>
-        <span>Clientes</span>
-        <span id="badge-maint-alert" class="hidden px-1.5 py-0.2 rounded-full bg-rosegold-600 text-white text-[10px] font-bold">0</span>
-      </button>
-      <button onclick="switchMainView('financeiro')" id="nav-financeiro" class="nav-main-btn shrink-0 flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-bronze-600 hover:text-bronze-800">
-        <i class="ph-fill ph-wallet text-base text-bronze-600"></i>
-        <span>Financeiro</span>
-      </button>
-      <button onclick="switchMainView('catalogo')" id="nav-catalogo" class="nav-main-btn shrink-0 flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-bronze-600 hover:text-bronze-800">
-        <i class="ph-fill ph-sparkle text-base text-bronze-600"></i>
-        <span>Catálogo & Pix</span>
-      </button>
+    <!-- ABA 1: AGENDA E PROLONGAMENTO -->
+    <section id="view-agenda" class="space-y-4">
+      <div class="card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-roseGold-700">Filtrar Data</label>
+          <input type="date" id="filterDate" class="mt-1 rounded-xl border border-roseGold-200 px-3 py-1.5 text-sm font-medium" />
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="showAllAppointments()" class="px-3 py-2 rounded-xl border border-roseGold-200 text-xs font-semibold text-roseGold-700">Ver Todos</button>
+          <button type="button" onclick="toggleManualModal(true)" class="px-3.5 py-2 rounded-xl bg-roseGold-600 text-white text-xs font-semibold flex items-center gap-1.5">
+            <i class="ph-bold ph-plus"></i> Novo Encaixe
+          </button>
+        </div>
+      </div>
+
+      <div id="appointmentsList" class="space-y-3"></div>
+    </section>
+
+    <!-- ABA 2: HORÁRIOS PERSONALIZADOS E BLOQUEIOS AVULSOS -->
+    <section id="view-horarios" class="hidden space-y-5">
+      <div class="card rounded-2xl p-4 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-nude-900">Grade de Horários por Dia da Semana</h2>
+        <p class="text-xs text-nude-800/70">Adicione ou remova horários fixos de atendimento. O portal da cliente atualiza automaticamente.</p>
+        <div class="flex flex-wrap gap-2 items-end">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Dia da semana</label>
+            <select id="weekdaySelect" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs font-medium bg-white">
+              <option value="1">Segunda-feira</option>
+              <option value="2">Terça-feira</option>
+              <option value="3">Quarta-feira</option>
+              <option value="4">Quinta-feira</option>
+              <option value="5">Sexta-feira</option>
+              <option value="6">Sábado</option>
+              <option value="0">Domingo</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Novo horário</label>
+            <input type="time" id="newSlotTime" class="rounded-xl border border-roseGold-200 px-3 py-1.5 text-xs bg-white" />
+          </div>
+          <button type="button" onclick="addScheduleSlot()" class="px-4 py-2 rounded-xl bg-roseGold-600 text-white text-xs font-semibold">+ Adicionar</button>
+        </div>
+        <div id="weekdaySlotsList" class="flex flex-wrap gap-2 pt-2"></div>
+      </div>
+
+      <div class="card rounded-2xl p-4 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-nude-900">Bloquear Horário Específico (Avulso)</h2>
+        <p class="text-xs text-nude-800/70">Feche apenas uma manhã, tarde ou intervalo específico sem bloquear o dia todo.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-end">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Data</label>
+            <input type="date" id="blockSlotDate" class="w-full rounded-xl border border-roseGold-200 px-3 py-1.5 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Início</label>
+            <input type="time" id="blockSlotStart" class="w-full rounded-xl border border-roseGold-200 px-3 py-1.5 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Fim</label>
+            <input type="time" id="blockSlotEnd" class="w-full rounded-xl border border-roseGold-200 px-3 py-1.5 text-xs" />
+          </div>
+          <button type="button" onclick="addBlockedSlot()" class="py-2 px-3 rounded-xl bg-amber-600 text-white text-xs font-semibold">Bloquear Faixa</button>
+        </div>
+        <div id="blockedSlotsList" class="space-y-1.5 pt-1"></div>
+      </div>
+
+      <div class="card rounded-2xl p-4 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-nude-900">Fechar Dia Inteiro (Folga / Feriado)</h2>
+        <div class="flex gap-2 items-end">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Selecione a data</label>
+            <input type="date" id="blockFullDate" class="rounded-xl border border-roseGold-200 px-3 py-1.5 text-xs" />
+          </div>
+          <button type="button" onclick="addBlockedDay()" class="px-4 py-2 rounded-xl bg-nude-900 text-white text-xs font-semibold">Fechar Dia Inteiro</button>
+        </div>
+        <div id="blockedDaysList" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: FICHA DA CLIENTE E ALERTA DE MANUTENÇÃO -->
+    <section id="view-clientes" class="hidden space-y-4">
+      <div class="card rounded-2xl p-4 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-nude-900">Ficha Técnica &amp; Alerta de Manutenção (15/20 dias)</h2>
+        <p class="text-xs text-nude-800/70">Salve formato favorito, cor preferida ou alergias e envie lembrete de manutenção com 1 clique.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input type="text" id="crmName" placeholder="Nome da cliente *" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          <input type="tel" id="crmPhone" placeholder="WhatsApp (21) 99999-9999 *" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          <input type="date" id="crmLastVisit" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          <input type="text" id="crmNotes" placeholder="Formato, cor favorita, alergias..." class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+        </div>
+        <button type="button" onclick="saveClientRecord()" class="px-4 py-2 rounded-xl bg-roseGold-600 text-white text-xs font-semibold">Salvar Ficha da Cliente</button>
+      </div>
+      <div id="crmList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ABA 4: CONTROLE FINANCEIRO E CUSTOS -->
+    <section id="view-financeiro" class="hidden space-y-4">
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="card rounded-2xl p-3.5 text-center">
+          <span class="text-[11px] font-semibold text-nude-800/70">Faturamento</span>
+          <p id="finGross" class="text-base sm:text-lg font-bold text-emerald-700 mt-0.5">R$ 0,00</p>
+        </div>
+        <div class="card rounded-2xl p-3.5 text-center">
+          <span class="text-[11px] font-semibold text-nude-800/70">Custos Materiais</span>
+          <p id="finCosts" class="text-base sm:text-lg font-bold text-rose-600 mt-0.5">R$ 0,00</p>
+        </div>
+        <div class="card rounded-2xl p-3.5 text-center bg-roseGold-50">
+          <span class="text-[11px] font-semibold text-roseGold-800">Lucro Líquido</span>
+          <p id="finNet" class="text-base sm:text-lg font-bold text-roseGold-700 mt-0.5">R$ 0,00</p>
+        </div>
+      </div>
+
+      <div class="card rounded-2xl p-4 space-y-3">
+        <h3 class="font-serif text-lg font-bold text-nude-900">Registrar Gasto com Materiais</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input type="text" id="expDesc" placeholder="Ex: Gel construtor, lixas, cabine..." class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          <input type="number" step="0.01" id="expAmount" placeholder="Valor (R$)" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          <button type="button" onclick="addExpense()" class="py-2 px-3 rounded-xl bg-roseGold-600 text-white text-xs font-semibold">+ Lançar Despesa</button>
+        </div>
+        <div id="expensesList" class="space-y-1.5 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- ABA 5: SERVIÇOS, CHAVE PIX E GALERIA DE INSPIRAÇÕES -->
+    <section id="view-studio" class="hidden space-y-4">
+      <div class="card rounded-2xl p-4 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-nude-900">Sinal via Pix &amp; WhatsApp do Estúdio</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">WhatsApp da Mylena (com DDI 55)</label>
+            <input type="text" id="cfgWhatsapp" class="w-full rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Valor do Sinal</label>
+            <input type="text" id="cfgPixValue" placeholder="Ex: R$ 30,00" class="w-full rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold mb-1">Chave Pix</label>
+            <input type="text" id="cfgPixKey" class="w-full rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold mb-1">Aviso de Sinal para a Cliente</label>
+            <input type="text" id="cfgPixPolicy" class="w-full rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs font-medium pt-1">
+          <input type="checkbox" id="cfgPixEnabled" class="rounded text-roseGold-600" /> Exibir cobrança de sinal Pix no portal da cliente
+        </label>
+        <div>
+          <button type="button" onclick="saveStudioConfig()" class="px-4 py-2 rounded-xl bg-roseGold-600 text-white text-xs font-semibold">Salvar Configurações</button>
+        </div>
+      </div>
+
+      <div class="card rounded-2xl p-4 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-nude-900">Catálogo de Procedimentos</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <input type="text" id="srvName" placeholder="Nome do serviço" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          <input type="number" id="srvPrice" placeholder="Preço (R$)" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          <input type="number" id="srvDur" placeholder="Duração (min)" value="90" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          <button type="button" onclick="addService()" class="py-2 px-3 rounded-xl bg-roseGold-600 text-white text-xs font-semibold">+ Adicionar Serviço</button>
+        </div>
+        <div id="adminServicesList" class="space-y-2 pt-1"></div>
+      </div>
+
+      <div class="card rounded-2xl p-4 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-nude-900">Galeria de Inspirações (Fotos)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input type="text" id="ptTitle" placeholder="Título (Ex: Francesinha)" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          <input type="url" id="ptUrl" placeholder="Link da imagem (https://...)" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+          <button type="button" onclick="addPortfolioItem()" class="py-2 px-3 rounded-xl bg-roseGold-600 text-white text-xs font-semibold">+ Adicionar Foto</button>
+        </div>
+        <div id="adminPortfolioList" class="space-y-2 pt-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE ENCAIXE MANUAL -->
+  <div id="manualModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-serif text-xl font-bold">Novo Agendamento / Encaixe</h3>
+        <button type="button" onclick="toggleManualModal(false)" class="text-nude-800 text-lg">&times;</button>
+      </div>
+      <input type="text" id="manName" placeholder="Nome da cliente *" class="w-full rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+      <input type="tel" id="manPhone" placeholder="WhatsApp" class="w-full rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+      <select id="manService" class="w-full rounded-xl border border-roseGold-200 px-3 py-2 text-xs bg-white"></select>
+      <div class="grid grid-cols-2 gap-2">
+        <input type="date" id="manDate" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+        <input type="time" id="manTime" class="rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+      </div>
+      <input type="text" id="manNotes" placeholder="Observações" class="w-full rounded-xl border border-roseGold-200 px-3 py-2 text-xs" />
+      <button type="button" onclick="saveManualAppointment()" class="w-full py-2.5 rounded-xl bg-roseGold-600 text-white text-xs font-semibold">Salvar na Agenda</button>
     </div>
+  </div>
 
-    <!-- ==================== ABA 1: AGENDA & ATENDIMENTOS ==================== -->
-    <section id="view-agenda" class="animate-fade-in">
+  <script>
+    const KEYS = {
+      APPOINTMENTS: 'mylena_appointments_v2',
+      BLOCKED_DAYS: 'mylena_blocked_days_v2',
+      BLOCKED_SLOTS: 'mylena_blocked_slots_v2',
+      SCHEDULE_CONFIG: 'mylena_schedule_config_v2',
+      SERVICES: 'mylena_services_v2',
+      PORTFOLIO: 'mylena_portfolio_v2',
+      PIX_CONFIG: 'mylena_pix_config_v2',
+      STUDIO_WHATSAPP: 'mylena_whatsapp_v2',
+      CRM: 'mylena_crm_v2',
+      EXPENSES: 'mylena_expenses_v2'
+    };
 
-      <!-- Busca e Filtro por Data -->
-      <div class="flex flex-col sm:flex-row gap-2.5 mb-4">
-        <div class="relative flex-1">
-          <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-bronze-600 text-lg"></i>
-          <input type="text" id="search-input" oninput="renderAppointments()" placeholder="Buscar cliente, serviço ou cor..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-champagne-50 border border-champagne-300 text-sm text-bronze-800 placeholder-bronze-400 focus:outline-none focus:border-bronze-500">
-        </div>
-        <div class="flex items-center gap-1.5">
-          <input type="date" id="date-filter" onchange="handleDateFilterChange()"
-            class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-champagne-50 border border-champagne-300 text-sm text-bronze-700 font-medium focus:outline-none focus:border-bronze-500">
-          <button id="clear-date-btn" onclick="clearDateFilter()" class="hidden p-2.5 rounded-xl bg-champagne-200 text-bronze-700 hover:bg-champagne-300 transition-colors" title="Limpar filtro">
-            <i class="ph-bold ph-x text-base"></i>
-          </button>
-        </div>
-      </div>
+    const DEFAULT_SERVICES = [
+      { id: 'srv-1', name: 'Aplicação de Fibra de Vidro', price: 150, durationMinutes: 120, desc: 'Alongamento natural e resistente.' },
+      { id: 'srv-2', name: 'Manutenção Fibra de Vidro', price: 100, durationMinutes: 90, desc: 'Manutenção recomendada a cada 15 a 20 dias.' },
+      { id: 'srv-3', name: 'Banho de Gel', price: 95, durationMinutes: 90, desc: 'Blindagem sobre o comprimento natural.' },
+      { id: 'srv-4', name: 'Esmaltação em Gel', price: 65, durationMinutes: 60, desc: 'Brilho intenso por até 21 dias.' },
+      { id: 'srv-5', name: 'Remoção Segura + Hidratação', price: 45, durationMinutes: 60, desc: 'Remoção sem danos.' }
+    ];
 
-      <!-- Abas de Filtro por Status -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-4">
-        <button onclick="setFilterTab('hoje')" id="tab-hoje" class="filter-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all gold-gradient text-white shadow-xs">
-          Hoje <span id="badge-hoje" class="ml-1 px-1.5 py-0.5 rounded-full bg-white/20 text-[10px]">0</span>
-        </button>
-        <button onclick="setFilterTab('proximos')" id="tab-proximos" class="filter-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-champagne-50 text-bronze-600 border border-champagne-300 hover:bg-champagne-200">
-          Próximos <span id="badge-proximos" class="ml-1 px-1.5 py-0.5 rounded-full bg-champagne-200 text-bronze-700 text-[10px]">0</span>
-        </button>
-        <button onclick="setFilterTab('todos')" id="tab-todos" class="filter-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-champagne-50 text-bronze-600 border border-champagne-300 hover:bg-champagne-200">
-          Todos <span id="badge-todos" class="ml-1 px-1.5 py-0.5 rounded-full bg-champagne-200 text-bronze-700 text-[10px]">0</span>
-        </button>
-        <button onclick="setFilterTab('concluidos')" id="tab-concluidos" class="filter-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-champagne-50 text-bronze-600 border border-champagne-300 hover:bg-champagne-200">
-          Concluídos <span id="badge-concluidos" class="ml-1 px-1.5 py-0.5 rounded-full bg-champagne-200 text-bronze-700 text-[10px]">0</span>
-        </button>
-        <button onclick="setFilterTab('cancelados')" id="tab-cancelados" class="filter-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-champagne-50 text-bronze-600 border border-champagne-300 hover:bg-champagne-200">
-          Cancelados <span id="badge-cancelados" class="ml-1 px-1.5 py-0.5 rounded-full bg-champagne-200 text-bronze-700 text-[10px]">0</span>
-        </button>
-      </div>
+    const DEFAULT_SCHEDULE = {
+      0: [],
+      1: ['09:00', '11:00', '14:00', '16:00', '18:00'],
+      2: ['09:00', '11:00', '14:00', '16:00', '18:00'],
+      3: ['09:00', '11:00', '14:00', '16:00', '18:00'],
+      4: ['09:00', '11:00', '14:00', '16:00', '18:00'],
+      5: ['09:00', '11:00', '14:00', '16:00', '18:00'],
+      6: ['09:00', '11:00', '13:30', '15:30']
+    };
 
-      <!-- Lista de Agendamentos -->
-      <div id="appointments-list" class="space-y-3.5"></div>
-    </section>
+    const DEFAULT_PORTFOLIO = [
+      { id: 'pt-1', title: 'Francesinha Reversa Delicada', tag: 'Fibra de Vidro', imageUrl: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80' },
+      { id: 'pt-2', title: 'Nude Clássico & Brilho Gel', tag: 'Banho de Gel', imageUrl: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80' }
+    ];
 
-    <!-- ==================== ABA 2: HORÁRIOS DE FUNCIONAMENTO & BLOQUEIOS ==================== -->
-    <section id="view-horarios" class="hidden animate-fade-in space-y-5">
+    const DEFAULT_PIX = {
+      enabled: true,
+      pixKey: 'studiomylenasantos@gmail.com',
+      depositValue: 'R$ 30,00',
+      policyText: 'Para confirmar sua reserva na agenda, realize o sinal via Pix e envie o comprovante no WhatsApp.'
+    };
 
-      <!-- 2A: Grade Semanal Personalizada (Adicionar / Remover Horários por Dia da Semana) -->
-      <div class="champagne-card rounded-3xl p-5 shadow-soft">
-        <div class="flex items-start justify-between gap-2 mb-4">
-          <div>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-bronze-800">Grade de Horários por Dia</h2>
-            <p class="text-xs text-bronze-500 mt-0.5">
-              Ative os dias da semana e adicione ou remova exatamente os horários em que deseja atender. Atualiza automaticamente no link das clientes.
-            </p>
-          </div>
-          <span class="p-2 rounded-xl bg-champagne-100 text-bronze-600 border border-champagne-300 shrink-0">
-            <i class="ph-fill ph-clock text-xl"></i>
-          </span>
-        </div>
+    function load(key, fb) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch (e) { return fb; }
+    }
 
-        <!-- Seletor do Dia da Semana -->
-        <div class="grid grid-cols-7 gap-1 mb-4" id="weekday-selector-bar">
-          <!-- Renderizado via JS -->
-        </div>
+    let dbState = {
+      appointments: load(KEYS.APPOINTMENTS, []),
+      blockedDays: load(KEYS.BLOCKED_DAYS, []),
+      blockedSlots: load(KEYS.BLOCKED_SLOTS, []),
+      scheduleConfig: load(KEYS.SCHEDULE_CONFIG, DEFAULT_SCHEDULE),
+      services: load(KEYS.SERVICES, DEFAULT_SERVICES),
+      portfolio: load(KEYS.PORTFOLIO, DEFAULT_PORTFOLIO),
+      pixConfig: load(KEYS.PIX_CONFIG, DEFAULT_PIX),
+      whatsapp: localStorage.getItem(KEYS.STUDIO_WHATSAPP) || '5521999999999',
+      crm: load(KEYS.CRM, []),
+      expenses: load(KEYS.EXPENSES, []),
+      showAll: false
+    };
 
-        <!-- Painel do Dia Selecionado -->
-        <div id="weekday-editor-box" class="rounded-2xl bg-champagne-100/80 border border-champagne-300 p-4 space-y-4">
-          <!-- Renderizado via JS -->
-        </div>
-      </div>
+    function persist() {
+      localStorage.setItem(KEYS.APPOINTMENTS, JSON.stringify(dbState.appointments));
+      localStorage.setItem(KEYS.BLOCKED_DAYS, JSON.stringify(dbState.blockedDays));
+      localStorage.setItem(KEYS.BLOCKED_SLOTS, JSON.stringify(dbState.blockedSlots));
+      localStorage.setItem(KEYS.SCHEDULE_CONFIG, JSON.stringify(dbState.scheduleConfig));
+      localStorage.setItem(KEYS.SERVICES, JSON.stringify(dbState.services));
+      localStorage.setItem(KEYS.PORTFOLIO, JSON.stringify(dbState.portfolio));
+      localStorage.setItem(KEYS.PIX_CONFIG, JSON.stringify(dbState.pixConfig));
+      localStorage.setItem(KEYS.STUDIO_WHATSAPP, dbState.whatsapp);
+      localStorage.setItem(KEYS.CRM, JSON.stringify(dbState.crm));
+      localStorage.setItem(KEYS.EXPENSES, JSON.stringify(dbState.expenses));
+    }
 
-      <!-- 2B: Bloqueio de Horários Específicos (Avulsos no meio do dia) -->
-      <div class="champagne-card rounded-3xl p-5 shadow-soft">
-        <div class="flex items-start justify-between gap-2 mb-4">
-          <div>
-            <h2 class="font-serif text-xl font-bold text-bronze-800">Bloquear Faixa de Horário Avulsa</h2>
-            <p class="text-xs text-bronze-500 mt-0.5">
-              Feche apenas uma parte do dia (ex: médico, almoço estendido ou compromisso) sem bloquear o dia inteiro.
-            </p>
-          </div>
-          <span class="p-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
-            <i class="ph-fill ph-timer text-xl"></i>
-          </span>
-        </div>
+    function fmtDate(iso) {
+      if (!iso) return '';
+      const p = iso.split('-');
+      return p[2] + '/' + p[1] + '/' + p[0];
+    }
 
-        <form onsubmit="addTimeRangeBlock(event)" class="rounded-2xl bg-champagne-100/70 border border-champagne-300 p-4 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-bold text-bronze-700 uppercase mb-1">Data *</label>
-              <input type="date" id="block-slot-date" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-champagne-300 text-xs sm:text-sm font-semibold text-bronze-800">
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-bronze-700 uppercase mb-1">Início *</label>
-              <input type="time" id="block-slot-start" value="12:00" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-champagne-300 text-xs sm:text-sm font-semibold text-bronze-800">
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-bronze-700 uppercase mb-1">Fim *</label>
-              <input type="time" id="block-slot-end" value="15:00" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-champagne-300 text-xs sm:text-sm font-semibold text-bronze-800">
-            </div>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <input type="text" id="block-slot-reason" placeholder="Motivo (Ex: Consulta médica, Compromisso pessoal)"
-              class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-champagne-300 text-xs sm:text-sm text-bronze-800">
-            <button type="submit" class="px-4 py-2.5 rounded-xl gold-gradient text-white font-semibold text-xs sm:text-sm shadow-gold shrink-0 flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-prohibit"></i>
-              <span>Bloquear Horário</span>
-            </button>
-          </div>
-        </form>
+    window.switchTab = function(name) {
+      ['agenda', 'horarios', 'clientes', 'financeiro', 'studio'].forEach(function(t) {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== name);
+        const btn = document.getElementById('tab-' + t);
+        btn.className = t === name
+          ? 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-roseGold-600 text-white'
+          : 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-nude-100 text-nude-800';
+      });
+      renderAll();
+    };
 
-        <div id="blocked-slots-list" class="mt-4 space-y-2"></div>
-      </div>
+    function renderAppointments() {
+      const list = document.getElementById('appointmentsList');
+      const filter = document.getElementById('filterDate').value;
+      let items = dbState.appointments.slice().sort(function(a, b) {
+        return (a.date + a.time).localeCompare(b.date + b.time);
+      });
+      if (!dbState.showAll && filter) {
+        items = items.filter(function(a) { return a.date === filter; });
+      }
+      if (items.length === 0) {
+        list.innerHTML = '<div class="card rounded-2xl p-6 text-center text-xs text-nude-800/70">Nenhum agendamento encontrado para este filtro.</div>';
+        return;
+      }
+      list.innerHTML = items.map(function(apt) {
+        const extra = Number(apt.extraMinutes) || 0;
+        const totalMin = (Number(apt.durationMinutes) || 90) + extra;
+        const isDone = apt.status === 'concluido';
+        return '<div class="card rounded-2xl p-4 space-y-2.5">' +
+          '<div class="flex justify-between items-start gap-2">' +
+            '<div>' +
+              '<span class="text-xs font-bold text-roseGold-700">' + fmtDate(apt.date) + ' às ' + apt.time + '</span>' +
+              (extra > 0 ? ' <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">+' + extra + ' min prolongado</span>' : '') +
+              '<h3 class="font-bold text-sm text-nude-900 mt-0.5">' + apt.clientName + '</h3>' +
+              '<p class="text-xs text-nude-800/80">' + apt.serviceName + ' • R$ ' + Number(apt.price).toFixed(2).replace('.', ',') + ' (' + totalMin + ' min)</p>' +
+              (apt.notes ? '<p class="text-[11px] text-roseGold-700 mt-1">Obs: ' + apt.notes + '</p>' : '') +
+            '</div>' +
+            '<span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ' + (isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-roseGold-100 text-roseGold-700') + '">' + apt.status + '</span>' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-1.5 pt-1 border-t border-roseGold-100">' +
+            '<button type="button" onclick="extendAppointment('' + apt.id + '', 30)" class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">+30 min</button>' +
+            '<button type="button" onclick="extendAppointment('' + apt.id + '', 60)" class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">+1h</button>' +
+            (extra > 0 ? '<button type="button" onclick="resetExtend('' + apt.id + '')" class="px-2.5 py-1.5 rounded-lg bg-nude-100 text-nude-800 text-[11px]">Zerar extra</button>' : '') +
+            (!isDone ? '<button type="button" onclick="completeAppointment('' + apt.id + '')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold">Concluir</button>' : '') +
+            '<button type="button" onclick="deleteAppointment('' + apt.id + '')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-semibold">Cancelar</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
 
-      <!-- 2C: Bloqueio de Dias Inteiros (Folgas / Feriados) -->
-      <div class="champagne-card rounded-3xl p-5 shadow-soft">
-        <div class="flex items-start justify-between gap-2 mb-4">
-          <div>
-            <h2 class="font-serif text-xl font-bold text-bronze-800">Bloquear Dia Inteiro (Folgas)</h2>
-            <p class="text-xs text-bronze-500 mt-0.5">
-              Feche a agenda completa em dias de folga, feriados ou cursos.
-            </p>
-          </div>
-          <span class="p-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 shrink-0">
-            <i class="ph-fill ph-calendar-x text-xl"></i>
-          </span>
-        </div>
+    window.showAllAppointments = function() { dbState.showAll = true; renderAppointments(); };
+    document.getElementById('filterDate').addEventListener('change', function() { dbState.showAll = false; renderAppointments(); });
 
-        <form onsubmit="addBlockedDate(event)" class="rounded-2xl bg-champagne-100/70 border border-champagne-300 p-4 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-bold text-bronze-700 uppercase mb-1">Data da Folga *</label>
-              <input type="date" id="block-date-input" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-champagne-300 text-xs sm:text-sm font-semibold text-bronze-800">
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-bronze-700 uppercase mb-1">Motivo (Opcional)</label>
-              <input type="text" id="block-reason-input" placeholder="Ex: Folga, Feriado, Viagem" class="w-full px-3 py-2.5 rounded-xl bg-white border border-champagne-300 text-xs sm:text-sm text-bronze-800">
-            </div>
-          </div>
-          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
-            <i class="ph-bold ph-lock-key"></i>
-            <span>Fechar Dia Inteiro</span>
-          </button>
-        </form>
+    window.extendAppointment = function(id, mins) {
+      const apt = dbState.appointments.find(function(a) { return a.id === id; });
+      if (!apt) return;
+      apt.extraMinutes = (Number(apt.extraMinutes) || 0) + mins;
+      persist();
+      renderAppointments();
+    };
 
-        <div id="blocked-dates-list" class="mt-4 space-y-2"></div>
-      </div>
-    </section>
+    window.resetExtend = function(id) {
+      const apt = dbState.appointments.find(function(a) { return a.id === id; });
+      if (!apt) return;
+      apt.extraMinutes = 0;
+      persist();
+      renderAppointments();
+    };
 
-    <!-- ==================== ABA 3: FICHA DA CLIENTE & ALERTA DE MANUTENÇÃO ==================== -->
-    <section id="view-clientes" class="hidden animate-fade-in space-y-4">
-      <div class="champagne-card rounded-3xl p-5 shadow-soft">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="font-serif tex
-              </html>
+    window.completeAppointment = function(id) {
+      const apt = dbState.appointments.find(function(a) { return a.id === id; });
+      if (!apt) return;
+      apt.status = 'concluido';
+      const existing = dbState.crm.find(function(c) { return c.name.toLowerCase() === apt.clientName.toLowerCase(); });
+      if (existing) {
+        existing.lastVisit = apt.date;
+      } else {
+        dbState.crm.push({ id: 'crm-' + Date.now(), name: apt.clientName, phone: apt.clientPhone || '', lastVisit: apt.date, notes: apt.notes || '' });
+      }
+      persist();
+      renderAll();
+    };
+
+    window.deleteAppointment = function(id) {
+      dbState.appointments = dbState.appointments.filter(function(a) { return a.id !== id; });
+      persist();
+      renderAll();
+    };
+
+    window.toggleManualModal = function(show) {
+      const m = document.getElementById('manualModal');
+      m.classList.toggle('hidden', !show);
+      if (show) {
+        document.getElementById('manService').innerHTML = dbState.services.map(function(s) {
+          return '<option value="' + s.id + '">' + s.name + ' (R$ ' + s.price + ')</option>';
+        }).join('');
+      }
+    };
+
+    window.saveManualAppointment = function() {
+      const name = document.getElementById('manName').value.trim();
+      const date = document.getElementById('manDate').value;
+      const time = document.getElementById('manTime').value;
+      const srvId = document.getElementById('manService').value;
+      if (!name || !date || !time) { alert('Preencha nome, data e horário.'); return; }
+      const srv = dbState.services.find(function(s) { return s.id === srvId; }) || dbState.services[0];
+      dbState.appointments.push({
+        id: 'apt-' + Date.now(),
+        clientName: name,
+        clientPhone: document.getElementById('manPhone').value.trim(),
+        serviceId: srv.id,
+        serviceName: srv.name,
+        price: Number(srv.price),
+        durationMinutes: Number(srv.durationMinutes) || 90,
+        extraMinutes: 0,
+        date: date,
+        time: time,
+        notes: document.getElementById('manNotes').value.trim(),
+        status: 'confirmado'
+      });
+      persist();
+      toggleManualModal(false);
+      renderAll();
+    };
+
+    function renderScheduleManager() {
+      const day = document.getElementById('weekdaySelect').value;
+      const slots = (dbState.scheduleConfig[day] || []).slice().sort();
+      document.getElementById('weekdaySlotsList').innerHTML = slots.length === 0
+        ? '<span class="text-xs text-nude-800/60">Dia fechado (sem horários configurados).</span>'
+        : slots.map(function(t) {
+            return '<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-roseGold-50 border border-roseGold-200 text-xs font-semibold">' + t +
+              ' <button type="button" onclick="removeScheduleSlot('' + day + '', '' + t + '')" class="text-rose-600 font-bold">&times;</button></span>';
+          }).join('');
+
+      document.getElementById('blockedSlotsList').innerHTML = dbState.blockedSlots.map(function(b) {
+        return '<div class="flex justify-between items-center bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs">' +
+          '<span><strong>' + fmtDate(b.date) + '</strong> • ' + b.startTime + ' às ' + b.endTime + '</span>' +
+          '<button type="button" onclick="removeBlockedSlot('' + b.id + '')" class="text-rose-700 font-bold">Remover</button></div>';
+      }).join('');
+
+      document.getElementById('blockedDaysList').innerHTML = dbState.blockedDays.map(function(d) {
+        return '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-nude-100 text-xs font-semibold">' + fmtDate(d) +
+          ' <button type="button" onclick="removeBlockedDay('' + d + '')" class="text-rose-600 font-bold">&times;</button></span>';
+      }).join('');
+    }
+
+    document.getElementById('weekdaySelect').addEventListener('change', renderScheduleManager);
+
+    window.addScheduleSlot = function() {
+      const day = document.getElementById('weekdaySelect').value;
+      const time = document.getElementById('newSlotTime').value;
+      if (!time) return;
+      if (!dbState.scheduleConfig[day]) dbState.scheduleConfig[day] = [];
+      if (dbState.scheduleConfig[day].indexOf(time) === -1) {
+        dbState.scheduleConfig[day].push(time);
+        dbState.scheduleConfig[day].sort();
+        persist();
+        renderScheduleManager();
+      }
+    };
+
+    window.removeScheduleSlot = function(day, time) {
+      dbState.scheduleConfig[day] = (dbState.scheduleConfig[day] || []).filter(function(t) { return t !== time; });
+      persist();
+      renderScheduleManager();
+    };
+
+    window.addBlockedSlot = function() {
+      const date = document.getElementById('blockSlotDate').value;
+      const startTime = document.getElementById('blockSlotStart').value;
+      const endTime = document.getElementById('blockSlotEnd').value;
+      if (!date || !startTime || !endTime) { alert('Preencha data, início e fim.'); return; }
+      dbState.blockedSlots.push({ id: 'bs-' + Date.now(), date: date, startTime: startTime, endTime: endTime });
+      persist();
+      renderScheduleManager();
+    };
+
+    window.removeBlockedSlot = function(id) {
+      dbState.blockedSlots = dbState.blockedSlots.filter(function(b) { return b.id !== id; });
+      persist();
+      renderScheduleManager();
+    };
+
+    window.addBlockedDay = function() {
+      const d = document.getElementById('blockFullDate').value;
+      if (!d) return;
+      if (dbState.blockedDays.indexOf(d) === -1) {
+        dbState.blockedDays.push(d);
+        persist();
+        renderScheduleManager();
+      }
+    };
+
+    window.removeBlockedDay = function(d) {
+      dbState.blockedDays = dbState.blockedDays.filter(function(x) { return x !== d; });
+      persist();
+      renderScheduleManager();
+    };
+
+    function renderCRM() {
+      const list = document.getElementById('crmList');
+      if (dbState.crm.length === 0) {
+        list.innerHTML = '<div class="card rounded-2xl p-5 text-center text-xs text-nude-800/70">Nenhuma ficha salva ainda.</div>';
+        return;
+      }
+      const now = new Date();
+      list.innerHTML = dbState.crm.map(function(c) {
+        let daysAgo = null;
+        if (c.lastVisit) {
+          const diff = now - new Date(c.lastVisit + 'T12:00:00');
+          daysAgo = Math.floor(diff / (1000 * 60 * 60 * 24));
+        }
+        const due = daysAgo !== null && daysAgo >= 15;
+        const phoneClean = (c.phone || '').replace(/\D/g, '');
+        const waPhone = phoneClean.startsWith('55') ? phoneClean : '55' + phoneClean;
+        const msg = 'Oi ' + c.name + ', tudo bem? ✨ Passando para lembrar que já está chegando o período ideal da sua manutenção de unhas! Quer reservar seu horário pelo link? https://studiomylenasantos.github.io/agenda-mylena/agendamento-cliente.html';
+
+        return '<div class="card rounded-2xl p-4 flex flex-wrap justify-between items-center gap-3">' +
+          '<div>' +
+            '<div class="flex items-center gap-2">' +
+              '<h4 class="font-bold text-sm">' + c.name + '</h4>' +
+              (due ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Manutenção (' + daysAgo + ' dias)</span>' : '') +
+            '</div>' +
+            (c.lastVisit ? '<p class="text-xs text-nude-800/70">Último atendimento: ' + fmtDate(c.lastVisit) + '</p>' : '') +
+            (c.notes ? '<p class="text-xs text-roseGold-700 mt-0.5">' + c.notes + '</p>' : '') +
+          '</div>' +
+          '<div class="flex gap-2">' +
+            (phoneClean ? '<a href="https://wa.me/' + waPhone + '?text=' + encodeURIComponent(msg) + '" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Lembrar Manutenção</a>' : '') +
+            '<button type="button" onclick="deleteCRM('' + c.id + '')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs">Excluir</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    window.saveClientRecord = function() {
+      const name = document.getElementById('crmName').value.trim();
+      const phone = document.getElementById('crmPhone').value.trim();
+      if (!name) { alert('Informe o nome da cliente.'); return; }
+      dbState.crm.push({
+        id: 'crm-' + Date.now(),
+        name: name,
+        phone: phone,
+        lastVisit: document.getElementById('crmLastVisit').value,
+        notes: document.getElementById('crmNotes').value.trim()
+      });
+      document.getElementById('crmName').value = '';
+      document.getElementById('crmPhone').value = '';
+      document.getElementById('crmNotes').value = '';
+      persist();
+      renderCRM();
+    };
+
+    window.deleteCRM = function(id) {
+      dbState.crm = dbState.crm.filter(function(c) { return c.id !== id; });
+      persist();
+      renderCRM();
+    };
+
+    function renderFinance() {
+      const gross = dbState.appointments
+        .filter(function(a) { return a.status !== 'cancelado'; })
+        .reduce(function(sum, a) { return sum + (Number(a.price) || 0); }, 0);
+      const costs = dbState.expenses.reduce(function(sum, e) { return sum + (Number(e.amount) || 0); }, 0);
+      const net = gross - costs;
+
+      document.getElementById('finGross').textContent = 'R$ ' + gross.toFixed(2).replace('.', ',');
+      document.getElementById('finCosts').textContent = 'R$ ' + costs.toFixed(2).replace('.', ',');
+      document.getElementById('finNet').textContent = 'R$ ' + net.toFixed(2).replace('.', ',');
+
+      document.getElementById('expensesList').innerHTML = dbState.expenses.map(function(e) {
+        return '<div class="flex justify-between items-center bg-nude-50 rounded-xl px-3 py-2 text-xs">' +
+          '<span>' + e.desc + '</span>' +
+          '<div class="flex items-center gap-3"><strong class="text-rose-700">- R$ ' + Number(e.amount).toFixed(2).replace('.', ',') + '</strong>' +
+          '<button type="button" onclick="removeExpense('' + e.id + '')" class="text-nude-800/60 font-bold">&times;</button></div></div>';
+      }).join('');
+    }
+
+    window.addExpense = function() {
+      const desc = document.getElementById('expDesc').value.trim();
+      const amount = parseFloat(document.getElementById('expAmount').value);
+      if (!desc || isNaN(amount)) return;
+      dbState.expenses.push({ id: 'exp-' + Date.now(), desc: desc, amount: amount });
+      document.getElementById('expDesc').value = '';
+      document.getElementById('expAmount').value = '';
+      persist();
+      renderFinance();
+    };
+
+    window.removeExpense = function(id) {
+      dbState.expenses = dbState.expenses.filter(function(e) { return e.id !== id; });
+      persist();
+      renderFinance();
+    };
+
+    function renderStudioSettings() {
+      document.getElementById('cfgWhatsapp').value = dbState.whatsapp;
+      document.getElementById('cfgPixKey').value = dbState.pixConfig.pixKey || '';
+      document.getElementById('cfgPixValue').value = dbState.pixConfig.depositValue || '';
+      document.getElementById('cfgPixPolicy').value = dbState.pixConfig.policyText || '';
+      document.getElementById('cfgPixEnabled').checked = Boolean(dbState.pixConfig.enabled);
+
+      document.getElementById('adminServicesList').innerHTML = dbState.services.map(function(s) {
+        return '<div class="flex justify-between items-center bg-nude-50 rounded-xl px-3 py-2 text-xs">' +
+          '<span><strong>' + s.name + '</strong> • R$ ' + s.price + ' (' + s.durationMinutes + ' min)</span>' +
+          '<button type="button" onclick="removeService('' + s.id + '')" class="text-rose-700 font-bold">Remover</button></div>';
+      }).join('');
+
+      document.getElementById('adminPortfolioList').innerHTML = dbState.portfolio.map(function(p) {
+        return '<div class="flex justify-between items-center bg-nude-50 rounded-xl px-3 py-2 text-xs">' +
+          '<span class="truncate pr-2"><strong>' + p.title + '</strong></span>' +
+          '<button type="button" onclick="removePortfolioItem('' + p.id + '')" class="text-rose-700 font-bold shrink-0">Remover</button></div>';
+      }).join('');
+    }
+
+    window.saveStudioConfig = function() {
+      dbState.whatsapp = document.getElementById('cfgWhatsapp').value.trim();
+      dbState.pixConfig = {
+        enabled: document.getElementById('cfgPixEnabled').checked,
+        pixKey: document.getElementById('cfgPixKey').value.trim(),
+        depositValue: document.getElementById('cfgPixValue').value.trim(),
+        policyText: document.getElementById('cfgPixPolicy').value.trim()
+      };
+      persist();
+      alert('Configurações salvas com sucesso!');
+    };
+
+    window.addService = function() {
+      const name = document.getElementById('srvName').value.trim();
+      const price = parseFloat(document.getElementById('srvPrice').value);
+      const dur = parseInt(document.getElementById('srvDur').value, 10) || 90;
+      if (!name || isNaN(price)) return;
+      dbState.services.push({ id: 'srv-' + Date.now(), name: name, price: price, durationMinutes: dur, desc: '' });
+      document.getElementById('srvName').value = '';
+      document.getElementById('srvPrice').value = '';
+      persist();
+      renderStudioSettings();
+    };
+
+    window.removeService = function(id) {
+      dbState.services = dbState.services.filter(function(s) { return s.id !== id; });
+      persist();
+      renderStudioSettings();
+    };
+
+    window.addPortfolioItem = function() {
+      const title = document.getElementById('ptTitle').value.trim();
+      const url = document.getElementById('ptUrl').value.trim();
+      if (!title || !url) return;
+      dbState.portfolio.push({ id: 'pt-' + Date.now(), title: title, tag: 'Inspiração', imageUrl: url });
+      document.getElementById('ptTitle').value = '';
+      document.getElementById('ptUrl').value = '';
+      persist();
+      renderStudioSettings();
+    };
+
+    window.removePortfolioItem = function(id) {
+      dbState.portfolio = dbState.portfolio.filter(function(p) { return p.id !== id; });
+      persist();
+      renderStudioSettings();
+    };
+
+    function renderAll() {
+      renderAppointments();
+      renderScheduleManager();
+      renderCRM();
+      renderFinance();
+      renderStudioSettings();
+    }
+
+    const todayISO = new Date().toISOString().split('T')[0];
+    document.getElementById('filterDate').value = todayISO;
+    renderAll();
+  </script>
+</body>
+</html>
