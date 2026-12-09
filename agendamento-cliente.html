@@ -7,35 +7,35 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
-            roseGold: {
-              50: '#fdf8f7',
-              100: '#faefed',
-              200: '#f4dcd8',
-              300: '#eabfb8',
-              400: '#dd988d',
-              500: '#c9786b',
-              600: '#b35c4f',
-              700: '#96493d',
-              800: '#7c3f35',
-              900: '#67372f',
+            champagne: {
+              50: '#FFFDFB',
+              100: '#FBF6F0',
+              200: '#F3E7D8',
+              300: '#E6D1B8',
+              400: '#D4B48C',
+              500: '#BC9362',
+              600: '#9E7648',
+              700: '#7E5C36',
+              800: '#63482B',
+              900: '#4A3520',
             },
             nude: {
-              50: '#faf8f6',
-              100: '#f3eee9',
-              200: '#e6ddd4',
-              800: '#4a413b',
-              900: '#2e2723',
+              50: '#FAF8F5',
+              100: '#F3EFEA',
+              200: '#E5DDD3',
+              800: '#4A423B',
+              900: '#2C2621',
             }
           }
         }
@@ -44,38 +44,33 @@
   </script>
   <style>
     body {
-      background-color: #faf8f6;
-      color: #2e2723;
+      background-color: #FFFDFB;
+      color: #2C2621;
       -webkit-tap-highlight-color: transparent;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.94);
+    .champagne-card {
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
-      border: 1px solid #f4dcd8;
+      border: 1px solid #F3E7D8;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
-  <header class="bg-white border-b border-roseGold-100 sticky top-0 z-30 shadow-sm">
+  <header class="bg-white/95 backdrop-blur border-b border-champagne-200 sticky top-0 z-30 shadow-sm">
     <div class="max-w-xl mx-auto px-4 py-4 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-roseGold-600 to-roseGold-400 text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-champagne-600 to-champagne-400 text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm">
           MS
         </div>
         <div>
           <h1 class="font-serif text-2xl font-bold text-nude-900 leading-none">Mylena Santos</h1>
-          <p class="text-xs text-roseGold-600 font-medium tracking-wider uppercase mt-1">Nail Designer • Agendamento Online</p>
+          <p class="text-xs text-champagne-600 font-semibold tracking-wider uppercase mt-1">Nail Designer • Agendamento Online</p>
         </div>
       </div>
-      <span id="cloudBadge" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-roseGold-50 text-roseGold-700 border border-roseGold-200">
+      <span id="cloudBadge" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-champagne-100 text-champagne-800 border border-champagne-300">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
         Agenda Online
       </span>
@@ -84,7 +79,7 @@
 
   <main class="max-w-xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
 
-    <section class="glass-card rounded-2xl p-5 shadow-sm">
+    <section class="champagne-card rounded-2xl p-5 shadow-sm">
       <h2 class="font-serif text-2xl font-bold text-nude-900">Reserve seu momento de cuidado ✨</h2>
       <p class="text-sm text-nude-800/80 mt-1 leading-relaxed">
         Escolha o procedimento desejado, selecione o melhor dia e horário disponível e confirme seu agendamento em segundos.
@@ -93,8 +88,8 @@
 
     <section id="portfolioSection" class="space-y-2.5">
       <div class="flex items-center justify-between px-1">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-roseGold-700 flex items-center gap-1.5">
-          <i class="ph-fill ph-sparkle text-roseGold-500"></i>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-champagne-700 flex items-center gap-1.5">
+          <i class="ph-fill ph-sparkle text-champagne-500"></i>
           Inspirações &amp; Trabalhos Recentes
         </h3>
         <span class="text-[11px] text-nude-800/60">Toque para selecionar referência</span>
@@ -104,29 +99,29 @@
 
     <form id="bookingForm" class="space-y-6">
 
-      <section class="glass-card rounded-2xl p-5 shadow-sm space-y-3">
+      <section class="champagne-card rounded-2xl p-5 shadow-sm space-y-3">
         <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-roseGold-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+          <span class="w-6 h-6 rounded-full bg-champagne-600 text-white text-xs font-bold flex items-center justify-center">1</span>
           <h3 class="font-semibold text-nude-900">Escolha o procedimento</h3>
         </div>
         <div id="servicesList" class="grid grid-cols-1 gap-2.5"></div>
       </section>
 
-      <section class="glass-card rounded-2xl p-5 shadow-sm space-y-3">
+      <section class="champagne-card rounded-2xl p-5 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-roseGold-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+            <span class="w-6 h-6 rounded-full bg-champagne-600 text-white text-xs font-bold flex items-center justify-center">2</span>
             <h3 class="font-semibold text-nude-900">Selecione a data</h3>
           </div>
-          <span id="selectedDateLabel" class="text-xs font-semibold text-roseGold-700"></span>
+          <span id="selectedDateLabel" class="text-xs font-semibold text-champagne-700"></span>
         </div>
         <div id="datesScroll" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
       </section>
 
-      <section class="glass-card rounded-2xl p-5 shadow-sm space-y-3">
+      <section class="champagne-card rounded-2xl p-5 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-roseGold-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+            <span class="w-6 h-6 rounded-full bg-champagne-600 text-white text-xs font-bold flex items-center justify-center">3</span>
             <h3 class="font-semibold text-nude-900">Horários disponíveis</h3>
           </div>
           <span class="text-[11px] text-nude-800/60">Horário de Brasília</span>
@@ -134,9 +129,9 @@
         <div id="slotsContainer" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
       </section>
 
-      <section class="glass-card rounded-2xl p-5 shadow-sm space-y-4">
+      <section class="champagne-card rounded-2xl p-5 shadow-sm space-y-4">
         <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-roseGold-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+          <span class="w-6 h-6 rounded-full bg-champagne-600 text-white text-xs font-bold flex items-center justify-center">4</span>
           <h3 class="font-semibold text-nude-900">Seus dados para confirmação</h3>
         </div>
 
@@ -144,36 +139,36 @@
           <div>
             <label for="clientName" class="block text-xs font-semibold text-nude-800 mb-1">Seu nome completo *</label>
             <input type="text" id="clientName" required placeholder="Ex: Ana Paula Silva"
-              class="w-full rounded-xl border border-roseGold-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold-400" />
+              class="w-full rounded-xl border border-champagne-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-champagne-400" />
           </div>
 
           <div>
             <label for="clientPhone" class="block text-xs font-semibold text-nude-800 mb-1">Seu WhatsApp *</label>
             <input type="tel" id="clientPhone" required placeholder="(21) 99999-9999"
-              class="w-full rounded-xl border border-roseGold-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold-400" />
+              class="w-full rounded-xl border border-champagne-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-champagne-400" />
           </div>
 
           <div>
             <label for="clientNotes" class="block text-xs font-semibold text-nude-800 mb-1">Observação ou inspiração (opcional)</label>
             <textarea id="clientNotes" rows="2" placeholder="Ex: Formato amendoado, francesinha, manutenção..."
-              class="w-full rounded-xl border border-roseGold-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold-400"></textarea>
+              class="w-full rounded-xl border border-champagne-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-champagne-400"></textarea>
           </div>
         </div>
 
-        <div id="preDepositNotice" class="hidden rounded-xl bg-roseGold-50 border border-roseGold-200 p-3 text-xs text-roseGold-900 flex items-start gap-2.5">
-          <i class="ph-fill ph-info text-roseGold-600 text-base mt-0.5 shrink-0"></i>
+        <div id="preDepositNotice" class="hidden rounded-xl bg-champagne-100 border border-champagne-300 p-3 text-xs text-champagne-900 flex items-start gap-2.5">
+          <i class="ph-fill ph-info text-champagne-600 text-base mt-0.5 shrink-0"></i>
           <p id="preDepositText"></p>
         </div>
 
         <button type="submit"
-          class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-roseGold-600 to-roseGold-500 hover:from-roseGold-700 hover:to-roseGold-600 text-white font-semibold text-sm shadow-md shadow-roseGold-500/20 transition flex items-center justify-center gap-2">
+          class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-champagne-600 to-champagne-500 hover:from-champagne-700 hover:to-champagne-600 text-white font-semibold text-sm shadow-md shadow-champagne-500/20 transition flex items-center justify-center gap-2">
           <i class="ph-bold ph-check-circle text-lg"></i>
           Confirmar Agendamento
         </button>
       </section>
     </form>
 
-    <section id="confirmationCard" class="hidden glass-card rounded-2xl p-6 shadow-md border-2 border-roseGold-300 space-y-5">
+    <section id="confirmationCard" class="hidden champagne-card rounded-2xl p-6 shadow-md border-2 border-champagne-400 space-y-5">
       <div class="text-center space-y-2">
         <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl">
           <i class="ph-fill ph-check-circle"></i>
@@ -184,19 +179,19 @@
 
       <div id="summaryDetails" class="rounded-xl bg-nude-50 border border-nude-200 p-4 space-y-2 text-sm"></div>
 
-      <div id="pixCard" class="rounded-xl bg-roseGold-50 border border-roseGold-200 p-4 space-y-3">
+      <div id="pixCard" class="rounded-xl bg-champagne-100 border border-champagne-300 p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-roseGold-800 flex items-center gap-1.5">
-            <i class="ph-fill ph-pix-logo text-roseGold-600 text-base"></i>
+          <span class="text-xs font-bold uppercase tracking-wider text-champagne-800 flex items-center gap-1.5">
+            <i class="ph-fill ph-pix-logo text-champagne-600 text-base"></i>
             Pagamento de Sinal (Pix)
           </span>
-          <span id="pixAmountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-roseGold-600 text-white"></span>
+          <span id="pixAmountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-champagne-600 text-white"></span>
         </div>
         <p id="pixPolicyDescription" class="text-xs text-nude-800 leading-relaxed"></p>
-        <div class="flex items-center gap-2 bg-white border border-roseGold-200 rounded-xl p-2.5">
+        <div class="flex items-center gap-2 bg-white border border-champagne-300 rounded-xl p-2.5">
           <code id="pixKeyDisplay" class="text-xs font-mono text-nude-900 flex-1 truncate select-all"></code>
           <button type="button" id="copyPixBtn"
-            class="shrink-0 px-3 py-1.5 rounded-lg bg-roseGold-600 hover:bg-roseGold-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            class="shrink-0 px-3 py-1.5 rounded-lg bg-champagne-600 hover:bg-champagne-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
             <i class="ph-bold ph-copy"></i>
             <span id="copyPixLabel">Copiar chave Pix</span>
           </button>
@@ -210,7 +205,7 @@
           Enviar Comprovante no WhatsApp
         </a>
         <button type="button" id="newBookingBtn"
-          class="w-full py-2.5 px-4 rounded-xl border border-roseGold-200 text-roseGold-700 hover:bg-roseGold-50 font-medium text-xs transition">
+          class="w-full py-2.5 px-4 rounded-xl border border-champagne-300 text-champagne-800 hover:bg-champagne-100 font-medium text-xs transition">
           Fazer outro agendamento
         </button>
       </div>
@@ -218,7 +213,7 @@
 
   </main>
 
-  <footer class="text-center py-6 px-4 text-xs text-nude-800/60 border-t border-roseGold-100 bg-white/60">
+  <footer class="text-center py-6 px-4 text-xs text-nude-800/60 border-t border-champagne-200 bg-white/70">
     <p class="font-serif text-sm font-semibold text-nude-900">Mylena Santos — Nail Designer</p>
     <p class="mt-0.5">Atendimento com hora marcada • Cuidado em cada detalhe</p>
   </footer>
@@ -268,7 +263,7 @@
       },
       {
         id: 'pt-3',
-        title: 'Amendoada Rose Gold',
+        title: 'Amendoada Dourada & Nude',
         tag: 'Alongamento',
         imageUrl: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=600&q=80'
       }
@@ -371,12 +366,12 @@
       grid.innerHTML = state.portfolio.map(function(item) {
         const safeTitle = String(item.title || '').replace(/"/g, '&quot;');
         return '<button type="button" data-title="' + safeTitle + '" onclick="selectInspiration(this.dataset.title)"' +
-          ' class="shrink-0 w-36 rounded-2xl overflow-hidden bg-white border border-roseGold-100 shadow-sm text-left group hover:border-roseGold-400 transition">' +
-          '<div class="h-28 w-full overflow-hidden bg-roseGold-50">' +
+          ' class="shrink-0 w-36 rounded-2xl overflow-hidden bg-white border border-champagne-200 shadow-sm text-left group hover:border-champagne-500 transition">' +
+          '<div class="h-28 w-full overflow-hidden bg-champagne-100">' +
             '<img src="' + item.imageUrl + '" alt="' + safeTitle + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />' +
           '</div>' +
           '<div class="p-2.5">' +
-            '<span class="text-[10px] font-bold uppercase tracking-wider text-roseGold-600 block">' + (item.tag || 'Inspiração') + '</span>' +
+            '<span class="text-[10px] font-bold uppercase tracking-wider text-champagne-600 block">' + (item.tag || 'Inspiração') + '</span>' +
             '<p class="text-xs font-semibold text-nude-900 truncate mt-0.5">' + item.title + '</p>' +
           '</div>' +
         '</button>';
@@ -401,22 +396,22 @@
       list.innerHTML = state.services.map(function(srv) {
         const active = srv.id === state.selectedServiceId;
         const cardCls = active
-          ? 'border-roseGold-500 bg-roseGold-50/70 ring-1 ring-roseGold-500'
-          : 'border-nude-200 bg-white hover:border-roseGold-300';
-        const dotCls = active ? 'bg-roseGold-600 text-white' : 'border border-nude-300';
+          ? 'border-champagne-600 bg-champagne-100/80 ring-1 ring-champagne-600'
+          : 'border-champagne-200 bg-white hover:border-champagne-400';
+        const dotCls = active ? 'bg-champagne-600 text-white' : 'border border-nude-300';
         const priceTxt = 'R$ ' + Number(srv.price).toFixed(2).replace('.', ',');
 
-        return '<button type="button" onclick="chooseService('' + srv.id + '')"' +
+        return '<button type="button" data-id="' + srv.id + '" onclick="chooseService(this.dataset.id)"' +
           ' class="w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-3 ' + cardCls + '">' +
           '<div class="space-y-0.5">' +
             '<p class="font-semibold text-sm text-nude-900">' + srv.name + '</p>' +
             (srv.desc ? '<p class="text-xs text-nude-800/70">' + srv.desc + '</p>' : '') +
-            '<span class="inline-flex items-center gap-1 text-[11px] text-roseGold-700 font-medium pt-0.5">' +
+            '<span class="inline-flex items-center gap-1 text-[11px] text-champagne-700 font-medium pt-0.5">' +
               '<i class="ph ph-clock"></i> Duração média: ' + srv.durationMinutes + ' min' +
             '</span>' +
           '</div>' +
           '<div class="text-right shrink-0">' +
-            '<span class="font-bold text-sm text-roseGold-700">' + priceTxt + '</span>' +
+            '<span class="font-bold text-sm text-champagne-700">' + priceTxt + '</span>' +
             '<div class="mt-1 flex justify-end">' +
               '<span class="w-5 h-5 rounded-full flex items-center justify-center ' + dotCls + '">' +
                 (active ? '<i class="ph-bold ph-check text-xs"></i>' : '') +
@@ -466,12 +461,12 @@
         const btnStyle = item.isClosedDay
           ? 'border-nude-200 bg-nude-100/70 text-nude-800/35 cursor-not-allowed'
           : active
-            ? 'border-roseGold-600 bg-roseGold-600 text-white shadow-sm'
-            : 'border-roseGold-100 bg-white text-nude-900 hover:border-roseGold-400';
+            ? 'border-champagne-600 bg-champagne-600 text-white shadow-sm'
+            : 'border-champagne-200 bg-white text-nude-900 hover:border-champagne-500';
 
-        const topTxt = active ? 'text-roseGold-100' : 'text-roseGold-600';
-        const botTxt = active ? 'text-roseGold-100' : 'text-nude-800/60';
-        const attr = item.isClosedDay ? 'disabled' : 'onclick="chooseDate('' + item.iso + '')"';
+        const topTxt = active ? 'text-champagne-100' : 'text-champagne-600';
+        const botTxt = active ? 'text-champagne-100' : 'text-nude-800/60';
+        const attr = item.isClosedDay ? 'disabled' : 'data-iso="' + item.iso + '" onclick="chooseDate(this.dataset.iso)"';
 
         return '<button type="button" ' + attr +
           ' class="shrink-0 w-16 py-2.5 px-2 rounded-xl border text-center transition flex flex-col items-center ' + btnStyle + '">' +
@@ -499,7 +494,7 @@
       const baseSlots = (state.scheduleConfig[weekday] || []).slice().sort();
 
       if (state.blockedDays.indexOf(state.selectedDate) !== -1 || baseSlots.length === 0) {
-        container.innerHTML = '<div class="col-span-full text-center py-6 px-3 rounded-xl bg-nude-50 border border-nude-200 text-xs text-nude-800/70">Agenda fechada nesta data. Selecione outro dia acima.</div>';
+        container.innerHTML = '<div class="col-span-full text-center py-6 px-3 rounded-xl bg-champagne-100 border border-champagne-200 text-xs text-nude-800/70">Agenda fechada nesta data. Selecione outro dia acima.</div>';
         return;
       }
 
@@ -509,9 +504,9 @@
         const btnCls = busy
           ? 'border-nude-200 bg-nude-100 text-nude-800/35 line-through cursor-not-allowed'
           : active
-            ? 'border-roseGold-600 bg-roseGold-600 text-white shadow-sm'
-            : 'border-roseGold-200 bg-white text-nude-900 hover:border-roseGold-500';
-        const attr = busy ? 'disabled' : 'onclick="chooseTime('' + time + '')"';
+            ? 'border-champagne-600 bg-champagne-600 text-white shadow-sm'
+            : 'border-champagne-300 bg-white text-nude-900 hover:border-champagne-600';
+        const attr = busy ? 'disabled' : 'data-time="' + time + '" onclick="chooseTime(this.dataset.time)"';
 
         return '<button type="button" ' + attr + ' class="py-2.5 px-2 rounded-xl border text-xs font-semibold transition ' + btnCls + '">' + time + '</button>';
       }).join('');
@@ -582,7 +577,7 @@
       document.getElementById('summaryDetails').innerHTML =
         '<div class="flex justify-between"><span class="text-nude-800/70">Cliente:</span><strong class="text-nude-900">' + apt.clientName + '</strong></div>' +
         '<div class="flex justify-between"><span class="text-nude-800/70">Procedimento:</span><strong class="text-nude-900">' + apt.serviceName + '</strong></div>' +
-        '<div class="flex justify-between"><span class="text-nude-800/70">Data e Hora:</span><strong class="text-roseGold-700">' + formatDateBR(apt.date) + ' às ' + apt.time + '</strong></div>' +
+        '<div class="flex justify-between"><span class="text-nude-800/70">Data e Hora:</span><strong class="text-champagne-700">' + formatDateBR(apt.date) + ' às ' + apt.time + '</strong></div>' +
         '<div class="flex justify-between"><span class="text-nude-800/70">Valor Total:</span><strong class="text-nude-900">R$ ' + apt.price.toFixed(2).replace('.', ',') + '</strong></div>' +
         (apt.notes ? '<div class="pt-1 border-t border-nude-200 text-xs text-nude-800/80"><strong>Obs:</strong> ' + apt.notes + '</div>' : '');
 
@@ -606,8 +601,7 @@
       if (apt.notes) lines.push('*Observação:* ' + apt.notes);
       lines.push('Segue meu comprovante do sinal!');
 
-      document.getElementById('whatsappConfirmBtn').href = 'https://wa.me/' + phoneClean + '?text=' + encodeURIComponent(lines.join('
-'));
+      document.getElementById('whatsappConfirmBtn').href = 'https://wa.me/' + phoneClean + '?text=' + encodeURIComponent(lines.join('\n'));
       card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
